@@ -10,6 +10,10 @@
   "news": [
     {
       "date": "2026-12-16",
+      "text": "Tasks are now grouped by department on every workshop page: Partnerships, Operations, Marketing and Funding."
+    },
+    {
+      "date": "2026-12-16",
       "text": "Full team list added: all seven departments with their members."
     },
     {
@@ -72,7 +76,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w1-speakers",
@@ -91,7 +96,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w1-case",
@@ -110,7 +116,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "No case owner signed yet (see \"Sign a case owner\")",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w1-teams",
@@ -129,7 +136,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w1-students",
@@ -148,7 +156,8 @@
           "effort": "About 2 hours, plus check-in on the day",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w1-food",
@@ -166,7 +175,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Funding"
         },
         {
           "id": "w1-photos",
@@ -184,7 +194,8 @@
           "effort": "On the day, plus 1 hour",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Marketing"
         }
       ]
     },
@@ -234,7 +245,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w2-speakers",
@@ -253,7 +265,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w2-tools",
@@ -271,7 +284,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w2-students",
@@ -290,7 +304,8 @@
           "effort": "About 2 hours, plus check-in on the day",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w2-food",
@@ -308,7 +323,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Funding"
         },
         {
           "id": "w2-photos",
@@ -326,7 +342,8 @@
           "effort": "On the day, plus 1 hour",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Marketing"
         }
       ]
     },
@@ -371,7 +388,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w3-speakers",
@@ -390,7 +408,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w3-materials",
@@ -408,7 +427,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w3-students",
@@ -427,7 +447,8 @@
           "effort": "About 2 hours, plus check-in on the day",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w3-food",
@@ -445,7 +466,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Funding"
         },
         {
           "id": "w3-photos",
@@ -463,7 +485,8 @@
           "effort": "On the day, plus 1 hour",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Marketing"
         }
       ]
     },
@@ -511,7 +534,8 @@
           "effort": "About 3 hours, spread out",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w4-speakers",
@@ -530,7 +554,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "w4-pitch",
@@ -549,7 +574,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w4-students",
@@ -568,7 +594,8 @@
           "effort": "About 2 hours, plus check-in on the day",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "w4-photos",
@@ -586,7 +613,8 @@
           "effort": "On the day, plus 1 hour",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Marketing"
         }
       ]
     },
@@ -635,7 +663,8 @@
           "effort": "About 3 hours",
           "blocker": true,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "ai-runofshow",
@@ -653,7 +682,8 @@
           "effort": "About 4 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "ai-jury",
@@ -672,7 +702,8 @@
           "effort": "About 4 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "ai-speakers",
@@ -690,7 +721,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "ai-booths",
@@ -708,7 +740,8 @@
           "effort": "About 4 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Partnerships"
         },
         {
           "id": "ai-audience",
@@ -727,7 +760,8 @@
           "effort": "Ongoing, about 1 hour a week",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Marketing"
         },
         {
           "id": "ai-prize",
@@ -745,7 +779,8 @@
           "effort": "About 4 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Funding"
         },
         {
           "id": "ai-food",
@@ -763,7 +798,8 @@
           "effort": "About 3 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Funding"
         },
         {
           "id": "ai-tech",
@@ -781,7 +817,8 @@
           "effort": "About 2 hours, plus the morning of",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         },
         {
           "id": "ai-photo",
@@ -799,7 +836,8 @@
           "effort": "About 2 hours, plus the day",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Marketing"
         },
         {
           "id": "ai-crew",
@@ -817,7 +855,8 @@
           "effort": "About 2 hours",
           "blocker": false,
           "blocked_by": "",
-          "helpers": []
+          "helpers": [],
+          "dept": "Operations"
         }
       ]
     }
@@ -843,7 +882,8 @@
         "effort": "Ongoing until signed",
         "blocker": true,
         "blocked_by": "",
-        "helpers": []
+        "helpers": [],
+        "dept": "Partnerships"
       },
       {
         "id": "g-hosts",
@@ -862,7 +902,8 @@
         "effort": "Ongoing until confirmed",
         "blocker": true,
         "blocked_by": "",
-        "helpers": []
+        "helpers": [],
+        "dept": "Partnerships"
       },
       {
         "id": "g-recruit",
@@ -881,7 +922,8 @@
         "effort": "Ongoing, a few hours a week",
         "blocker": true,
         "blocked_by": "",
-        "helpers": []
+        "helpers": [],
+        "dept": "Marketing"
       },
       {
         "id": "g-team",
@@ -900,7 +942,8 @@
         "effort": "About 1 hour",
         "blocker": false,
         "blocked_by": "",
-        "helpers": []
+        "helpers": [],
+        "dept": "Operations"
       }
     ]
   },

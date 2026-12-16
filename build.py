@@ -291,6 +291,19 @@ render();document.addEventListener('me',render);
     return page("Academy 2027 · Organizer dashboard", body, "", "overview")
 
 
+DEPTS = ["Partnerships", "Operations", "Marketing", "Funding"]
+
+
+def dept_groups(tasks, prefix):
+    out = []
+    for dname in DEPTS + sorted({t.get("dept", "Other") for t in tasks} - set(DEPTS)):
+        ts = [t for t in tasks if t.get("dept", "Other") == dname]
+        if ts:
+            a, b = owned(ts)
+            out.append(f'<h3>{E(dname)} <span>{a} of {b} have an owner</span></h3>{task_rows(ts, prefix)}')
+    return "".join(out)
+
+
 # ---------- event page ----------
 def build_event(ev):
     p = "../"
@@ -309,7 +322,7 @@ def build_event(ev):
 <h1>{E(title)}</h1>
 <p class="lead">{E(ev["about"])}</p>
 {facts}
-<section class="box"><h2>Tasks <span>{a} of {b} have an owner</span></h2>{task_rows(ev["tasks"], p)}</section>"""
+<section class="box"><h2>Tasks <span>{a} of {b} have an owner</span></h2>{dept_groups(ev["tasks"], p)}</section>"""
     return page(f"{title} · Academy 2027", body, p, ev["id"])
 
 
@@ -340,7 +353,7 @@ def build_task(t, ev):
 <section class="box"><h2>What to do</h2><ol class="steps">{steps}</ol></section>
 <div>
 <section class="box next own"><h2>Owner</h2><div class="mid">{E(o) if o else "No owner yet"}</div>{btn}</section>
-<section class="box"><dl class="facts"><dt>Status</dt><dd{' class="redt"' if red else ""}>{st}</dd><dt>Deadline</dt><dd>{E(t["deadline"])}</dd><dt>Time needed</dt><dd>{E(t.get("effort") or "Not estimated")}</dd>{helpers}</dl></section>
+<section class="box"><dl class="facts"><dt>Department</dt><dd>{E(t.get("dept", "Other"))}</dd><dt>Status</dt><dd{' class="redt"' if red else ""}>{st}</dd><dt>Deadline</dt><dd>{E(t["deadline"])}</dd><dt>Time needed</dt><dd>{E(t.get("effort") or "Not estimated")}</dd>{helpers}</dl></section>
 </div>
 </div>"""
     return page(f'{t["title"]} · Academy 2027', body, p, ev["id"])
@@ -402,7 +415,7 @@ def build_txt():
         out = []
         for t in ts:
             out.append(f"  * [{t['id']}] {t['title']}" + (" (BLOCKER)" if t.get("blocker") else ""))
-            line = f"    Owner: {owner(t) or 'NOBODY YET (open for sign-up)'}"
+            line = f"    Department: {t.get('dept', 'Other')} | Owner: {owner(t) or 'NOBODY YET (open for sign-up)'}"
             if t["helpers"]:
                 line += f" | Helpers: {', '.join(t['helpers'])}"
             out.append(line + f" | Status: {status(t)} | Deadline: {t['deadline']} | Time needed: {t.get('effort') or 'not estimated'}")

@@ -56,6 +56,7 @@ Open `data.json` on GitHub, click the pencil, edit and commit. The site updates 
 - **Mark a blocker:** `"blocker": true` for tasks other tasks depend on.
 - **Deadline:** `deadline` is the text people see; `due` (YYYY-MM-DD) is what decides when a task shows as overdue. Change both.
 - **Time needed:** `effort`, free text.
+- **Department:** `dept` decides which heading the task sits under on its workshop page: Partnerships, Operations, Marketing or Funding.
 - **Always** change `updated` at the top and add a line to `news`, so people and their Claude can see what moved.
 - Status words for hosts and speakers: `confirmed`, `potential`, `open`.
 
