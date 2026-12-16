@@ -1,0 +1,1007 @@
+{
+  "updated": "2026-12-16",
+  "site_url": "https://lucfbuch.github.io/academy-AI-DAY-2027/",
+  "owner": "Lucas Fugleholm Buch",
+  "signup": {
+    "form_url": "",
+    "task_field": "",
+    "csv_url": ""
+  },
+  "news": [
+    {
+      "date": "2026-12-16",
+      "text": "Dashboard now shows your own tasks, overdue and blocked work. Each task has one owner; others can join as helpers."
+    },
+    {
+      "date": "2026-12-16",
+      "text": "Organizer board launched. Every task is open: sign up for the ones you'll own."
+    },
+    {
+      "date": "2026-11",
+      "text": "PwC confirmed: host of Workshop 4 (with a speaker slot), a jury seat and booth 1 at AI Day."
+    },
+    {
+      "date": "2026-11",
+      "text": "Enzo Miles-Bebber is Academy Director. Darina Starodumova moved to Marketing and Demand Generation. Elias Riibe is Head of Partnerships."
+    }
+  ],
+  "events": [
+    {
+      "id": "w1",
+      "kind": "workshop",
+      "label": "Workshop 1",
+      "date": "2027-02-23",
+      "title": "Foundation to AI",
+      "about": "Intro to AI (what AI, LLMs and machine learning are, what AI can and can't do today) and the case kick-off by the case owner. Teams are formed.",
+      "host": {
+        "name": "Case owner (Accenture or Deloitte are candidates)",
+        "status": "open"
+      },
+      "speakers": [
+        {
+          "name": "Alex Ribin",
+          "status": "potential"
+        },
+        {
+          "name": "\"What is AI\" speaker, a woman speaker wanted",
+          "status": "open"
+        }
+      ],
+      "time": "To be set",
+      "place": "Case owner's office",
+      "tasks": [
+        {
+          "id": "w1-venue",
+          "title": "Lock time, room and address",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (2 Feb)",
+          "summary": "Agree the exact time and place with the case owner, and make sure the room fits everyone.",
+          "steps": [
+            "Agree start and end time with the host",
+            "Get the exact address, floor and entrance",
+            "Check the room fits 60 students plus mentors and organizers",
+            "Ask what AV the room has (screen, HDMI, mics)",
+            "Add time and address to this page (tell Lucas)"
+          ],
+          "due": "2027-02-02",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w1-speakers",
+          "title": "Confirm and brief both speakers",
+          "responsible": [],
+          "status": "open",
+          "deadline": "2 weeks before (9 Feb)",
+          "summary": "Each workshop has two speaker slots. Get both confirmed in writing and briefed.",
+          "steps": [
+            "Confirm Alex Ribin in writing: date, slot, topic, length",
+            "Find the \"What is AI\" speaker (a woman speaker wanted) and confirm her",
+            "Send both a short brief: audience, the case, run-of-show, what students should leave with",
+            "Collect name, title and photo for Marketing"
+          ],
+          "due": "2027-02-09",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w1-case",
+          "title": "Case presentation and mentors",
+          "responsible": [],
+          "status": "open",
+          "deadline": "2 weeks before (9 Feb)",
+          "summary": "The case owner presents the case at Workshop 1 and sends mentors to every workshop.",
+          "steps": [
+            "Agree who from the case owner presents and for how long",
+            "Get the case brief in writing so it can be shared with teams afterwards",
+            "Get the mentors' names for all four workshops",
+            "Share mentor names with the Workshop 2 to 4 leads"
+          ],
+          "due": "2027-02-09",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "No case owner signed yet (see \"Sign a case owner\")",
+          "helpers": []
+        },
+        {
+          "id": "w1-teams",
+          "title": "Form the teams",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (16 Feb)",
+          "summary": "Split the 60 students into teams before day one, with a plan for drop-outs.",
+          "steps": [
+            "Decide team size and mix (study programme, skills)",
+            "Draft the team list from the confirmed students",
+            "Agree in advance how teams merge if people drop out",
+            "Have the list ready to show on screen at the workshop"
+          ],
+          "due": "2027-02-16",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w1-students",
+          "title": "Student comms and check-in",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (16 Feb)",
+          "summary": "Make sure every student knows where to be, confirms, and gets checked in.",
+          "steps": [
+            "Send practical info 1 week before and a reminder 1 day before",
+            "Ask students to confirm attendance",
+            "Run check-in on the day from the student list",
+            "Follow up with no-shows the day after"
+          ],
+          "due": "2027-02-16",
+          "effort": "About 2 hours, plus check-in on the day",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w1-food",
+          "title": "Food and drinks",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (16 Feb)",
+          "summary": "Ask the host what they provide, and cover the rest with sponsors.",
+          "steps": [
+            "Ask the host what they serve",
+            "If needed, ask drinks sponsors for products",
+            "Collect stock from CBS AI's storage cage 25 at Station if needed"
+          ],
+          "due": "2027-02-16",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w1-photos",
+          "title": "Photos and social post",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Day of, post within 2 days",
+          "summary": "Capture the workshop and post about it with Marketing.",
+          "steps": [
+            "Take photos and ask before photographing people up close",
+            "Hand photos to Marketing the same day",
+            "Only tag partners that are confirmed"
+          ],
+          "due": "2027-02-25",
+          "effort": "On the day, plus 1 hour",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "kind": "workshop",
+      "label": "Workshop 2",
+      "date": "2027-02-25",
+      "title": "How to problem-solve with AI",
+      "about": "From idea to MVP: solving a real problem with AI, ethics and governance, hands-on with Lovable and n8n.",
+      "host": {
+        "name": "IBM",
+        "status": "potential"
+      },
+      "speakers": [
+        {
+          "name": "Halvor Barndon, IBM",
+          "status": "potential"
+        },
+        {
+          "name": "Dr Poornima",
+          "status": "potential"
+        },
+        {
+          "name": "Tool speakers from Lovable and n8n",
+          "status": "potential"
+        }
+      ],
+      "time": "To be set",
+      "place": "To be set",
+      "tasks": [
+        {
+          "id": "w2-venue",
+          "title": "Lock time, room and address",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (4 Feb)",
+          "summary": "Agree the exact time and place with the host, and make sure the room fits everyone.",
+          "steps": [
+            "Confirm IBM as host",
+            "Agree start and end time",
+            "Get the exact address, floor and entrance",
+            "Check the room fits 60 students plus mentors and organizers",
+            "Ask what AV the room has"
+          ],
+          "due": "2027-02-04",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w2-speakers",
+          "title": "Confirm and brief both speakers",
+          "responsible": [],
+          "status": "open",
+          "deadline": "2 weeks before (11 Feb)",
+          "summary": "Two speaker slots. Pick the two, confirm in writing, brief them.",
+          "steps": [
+            "Decide which two of the potential speakers take the slots",
+            "Confirm in writing: date, slot, topic, length",
+            "Send the brief: audience, case, run-of-show",
+            "Collect name, title and photo for Marketing"
+          ],
+          "due": "2027-02-11",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w2-tools",
+          "title": "Lovable and n8n access for students",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (18 Feb)",
+          "summary": "Students must have working accounts before the session, or the hands-on part stalls.",
+          "steps": [
+            "Ask Lovable and n8n for student credits or free access",
+            "Send students sign-up steps before the workshop",
+            "Have a backup plan if Wi-Fi or accounts fail"
+          ],
+          "due": "2027-02-18",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w2-students",
+          "title": "Student comms and check-in",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (18 Feb)",
+          "summary": "Reminder, confirmation and check-in.",
+          "steps": [
+            "Send practical info 1 week before and a reminder 1 day before",
+            "Ask students to confirm attendance",
+            "Run check-in on the day",
+            "Follow up with no-shows"
+          ],
+          "due": "2027-02-18",
+          "effort": "About 2 hours, plus check-in on the day",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w2-food",
+          "title": "Food and drinks",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (18 Feb)",
+          "summary": "Ask the host what they provide, and cover the rest with sponsors.",
+          "steps": [
+            "Ask the host what they serve",
+            "If needed, ask drinks sponsors for products",
+            "Collect stock from storage cage 25 at Station if needed"
+          ],
+          "due": "2027-02-18",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w2-photos",
+          "title": "Photos and social post",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Day of, post within 2 days",
+          "summary": "Capture the workshop and post about it with Marketing.",
+          "steps": [
+            "Take photos and ask before photographing people up close",
+            "Hand photos to Marketing the same day",
+            "Only tag partners that are confirmed"
+          ],
+          "due": "2027-02-27",
+          "effort": "On the day, plus 1 hour",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "kind": "workshop",
+      "label": "Workshop 3",
+      "date": "2027-03-04",
+      "title": "Building with AI",
+      "about": "Case-specific build session: data, workflows, agents and prototyping.",
+      "host": {
+        "name": "SAP",
+        "status": "potential"
+      },
+      "speakers": [
+        {
+          "name": "Hussein, Microsoft",
+          "status": "potential"
+        },
+        {
+          "name": "Speaker from SAP",
+          "status": "open"
+        }
+      ],
+      "time": "To be set",
+      "place": "To be set",
+      "tasks": [
+        {
+          "id": "w3-venue",
+          "title": "Lock time, room and address",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (11 Feb)",
+          "summary": "Agree the exact time and place with the host, and make sure the room fits everyone.",
+          "steps": [
+            "Confirm SAP as host",
+            "Agree start and end time",
+            "Get the exact address, floor and entrance",
+            "Check room size and AV"
+          ],
+          "due": "2027-02-11",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w3-speakers",
+          "title": "Confirm and brief both speakers",
+          "responsible": [],
+          "status": "open",
+          "deadline": "2 weeks before (18 Feb)",
+          "summary": "Two speaker slots: Hussein (Microsoft) and a speaker from SAP.",
+          "steps": [
+            "Confirm Hussein in writing: date, slot, topic, length",
+            "Get SAP to name their speaker",
+            "Send both the brief",
+            "Collect name, title and photo for Marketing"
+          ],
+          "due": "2027-02-18",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w3-materials",
+          "title": "Case data and build materials",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (25 Feb)",
+          "summary": "Teams need the case owner's data and material to build on.",
+          "steps": [
+            "Ask the case owner what data or examples teams may use",
+            "Check nothing confidential is shared without approval",
+            "Share the material with teams before the workshop"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w3-students",
+          "title": "Student comms and check-in",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (25 Feb)",
+          "summary": "Reminder, confirmation and check-in.",
+          "steps": [
+            "Send practical info and a reminder",
+            "Ask students to confirm",
+            "Run check-in",
+            "Follow up with no-shows"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 2 hours, plus check-in on the day",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w3-food",
+          "title": "Food and drinks",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (25 Feb)",
+          "summary": "Ask the host what they provide, and cover the rest with sponsors.",
+          "steps": [
+            "Ask the host what they serve",
+            "If needed, ask drinks sponsors",
+            "Collect stock from storage cage 25 at Station if needed"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w3-photos",
+          "title": "Photos and social post",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Day of, post within 2 days",
+          "summary": "Capture the workshop and post about it with Marketing.",
+          "steps": [
+            "Take photos and ask before photographing people up close",
+            "Hand photos to Marketing the same day",
+            "Only tag partners that are confirmed"
+          ],
+          "due": "2027-03-06",
+          "effort": "On the day, plus 1 hour",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "kind": "workshop",
+      "label": "Workshop 4",
+      "date": "2027-03-11",
+      "title": "From MVP to business case",
+      "about": "Turning the prototype into a business case, and pitch training ahead of AI Day.",
+      "host": {
+        "name": "PwC",
+        "status": "confirmed"
+      },
+      "speakers": [
+        {
+          "name": "PwC speaker, name to come",
+          "status": "confirmed"
+        },
+        {
+          "name": "Second slot: Niels (Microsoft), Pernille (Fellowmind) or Unconventional Ventures",
+          "status": "potential"
+        }
+      ],
+      "time": "To be set",
+      "place": "PwC",
+      "tasks": [
+        {
+          "id": "w4-pwc",
+          "title": "PwC coordination",
+          "responsible": [
+            "Liv Ahnlund"
+          ],
+          "status": "open",
+          "deadline": "3 weeks before (18 Feb)",
+          "summary": "PwC hosts Workshop 4, has a speaker slot, a jury seat and booth 1 at AI Day. One person keeps all of that in one thread.",
+          "steps": [
+            "Get the name of PwC's Workshop 4 speaker",
+            "Agree time, room and address at PwC",
+            "Get the name of PwC's AI Day jury member",
+            "Get PwC's booth needs for AI Day",
+            "Follow up on invoicing"
+          ],
+          "due": "2027-02-18",
+          "effort": "About 3 hours, spread out",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w4-speakers",
+          "title": "Confirm the second speaker",
+          "responsible": [],
+          "status": "open",
+          "deadline": "2 weeks before (25 Feb)",
+          "summary": "Pick and confirm the speaker for the second slot, then brief both.",
+          "steps": [
+            "Pick between Niels (Microsoft), Pernille (Fellowmind) and Unconventional Ventures",
+            "Confirm in writing: date, slot, topic, length",
+            "Brief both speakers",
+            "Collect name, title and photo for Marketing"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w4-pitch",
+          "title": "Pitch format for AI Day",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Before the workshop (11 Mar)",
+          "summary": "Teams train their pitch here, so the AI Day format must be decided first.",
+          "steps": [
+            "Decide pitch length and Q&A time",
+            "Make a pitch template or checklist",
+            "Decide how finalists are picked, and tell teams",
+            "Share the format at the workshop"
+          ],
+          "due": "2027-03-11",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w4-students",
+          "title": "Student comms and check-in",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (4 Mar)",
+          "summary": "Reminder, confirmation and check-in.",
+          "steps": [
+            "Send practical info and a reminder",
+            "Ask students to confirm",
+            "Run check-in",
+            "Follow up with no-shows"
+          ],
+          "due": "2027-03-04",
+          "effort": "About 2 hours, plus check-in on the day",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "w4-photos",
+          "title": "Photos and social post",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Day of, post within 2 days",
+          "summary": "Capture the workshop and post about it with Marketing. PwC is confirmed and can be tagged.",
+          "steps": [
+            "Take photos and ask before photographing people up close",
+            "Hand photos to Marketing the same day",
+            "Tag PwC"
+          ],
+          "due": "2027-03-13",
+          "effort": "On the day, plus 1 hour",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        }
+      ]
+    },
+    {
+      "id": "aiday",
+      "kind": "aiday",
+      "label": "AI Day",
+      "date": "2027-03-18",
+      "title": "AI Day",
+      "about": "The flagship final, open to all CBS students. Academy teams pitch to a jury, partners have booths, plus speakers and networking. The winning team gets the 25,000 DKK prize pool.",
+      "host": {
+        "name": "Ovnhallen, Porcelænshaven",
+        "status": "potential"
+      },
+      "speakers": [
+        {
+          "name": "Villads, Wilmo AI",
+          "status": "potential"
+        },
+        {
+          "name": "Kasper, Danske Bank",
+          "status": "potential"
+        },
+        {
+          "name": "PwC: jury seat and booth 1",
+          "status": "confirmed"
+        }
+      ],
+      "time": "To be set",
+      "place": "Ovnhallen, Porcelænshaven",
+      "tasks": [
+        {
+          "id": "ai-venue",
+          "title": "Book the venue and floor plan",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Mid-January (15 Jan)",
+          "summary": "Confirm the booking for 18 March and agree the layout.",
+          "steps": [
+            "Confirm the booking and the hours we have the room",
+            "Fix the venue spelling everywhere",
+            "Agree the floor plan: stage, seating, booths (PwC in booth 1)",
+            "Check capacity for an open audience"
+          ],
+          "due": "2027-01-15",
+          "effort": "About 3 hours",
+          "blocker": true,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-runofshow",
+          "title": "Run-of-show and MC",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (25 Feb)",
+          "summary": "The minute-by-minute programme for the day, and who hosts it.",
+          "steps": [
+            "Draft the programme: opening, speakers, pitches, jury break, winner",
+            "Pick an MC",
+            "Share the final version in Slack the day before"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 4 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-jury",
+          "title": "Jury and judging criteria",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (25 Feb)",
+          "summary": "PwC has one seat. Fill the rest and agree how teams are scored.",
+          "steps": [
+            "Decide jury size",
+            "Invite the remaining jury members",
+            "Write judging criteria and a score sheet",
+            "Brief the jury before the pitches"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 4 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-speakers",
+          "title": "Confirm and brief the speakers",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (25 Feb)",
+          "summary": "Villads (Wilmo AI) and Kasper (Danske Bank) are potential.",
+          "steps": [
+            "Confirm both in writing: slot, topic, length",
+            "Send them the run-of-show",
+            "Collect name, title and photo for Marketing"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-booths",
+          "title": "Partner booths",
+          "responsible": [],
+          "status": "open",
+          "deadline": "4 weeks before (18 Feb)",
+          "summary": "PwC has booth 1. The rest are sold as the AI Day Partner package.",
+          "steps": [
+            "Get PwC's booth needs",
+            "Sell the remaining booths with Partnerships",
+            "Send every booth partner arrival time and set-up info"
+          ],
+          "due": "2027-02-18",
+          "effort": "About 4 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-audience",
+          "title": "Audience sign-up and promotion",
+          "responsible": [],
+          "status": "open",
+          "deadline": "Start 4 weeks before",
+          "summary": "AI Day is open to all CBS students, so it needs its own campaign beyond the 60 Academy students.",
+          "steps": [
+            "Set up a free sign-up page",
+            "Plan posts with Marketing",
+            "Reach out to other student organisations",
+            "Send a reminder the day before"
+          ],
+          "due": "2027-02-18",
+          "effort": "Ongoing, about 1 hour a week",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-prize",
+          "title": "Prize, diplomas and awards",
+          "responsible": [],
+          "status": "open",
+          "deadline": "2 weeks before (4 Mar)",
+          "summary": "25,000 DKK to the winners, diplomas for all 60 students.",
+          "steps": [
+            "Confirm how the prize is paid out",
+            "Make diplomas for all participants and a winner version",
+            "Get frames for the finalists and flowers for the winners (like 2026)"
+          ],
+          "due": "2027-03-04",
+          "effort": "About 4 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-food",
+          "title": "Food and drinks",
+          "responsible": [],
+          "status": "open",
+          "deadline": "3 weeks before (25 Feb)",
+          "summary": "Bigger crowd than the workshops, so sponsors need to know numbers early.",
+          "steps": [
+            "Estimate the audience",
+            "Ask drinks and snack sponsors",
+            "Plan pick-up and storage (cage 25 at Station)"
+          ],
+          "due": "2027-02-25",
+          "effort": "About 3 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-tech",
+          "title": "AV and tech",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (11 Mar)",
+          "summary": "Mics, screens and slides have to work for every pitch.",
+          "steps": [
+            "List what the venue has",
+            "Collect all slides in one folder the day before",
+            "Test mics, clicker and screen on the morning"
+          ],
+          "due": "2027-03-11",
+          "effort": "About 2 hours, plus the morning of",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-photo",
+          "title": "Photo and video",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (11 Mar)",
+          "summary": "Get good material for next year's brochure and posts.",
+          "steps": [
+            "Find a photographer",
+            "Make a shot list: stage, booths, winners, jury",
+            "Ask before close-up photos of people"
+          ],
+          "due": "2027-03-11",
+          "effort": "About 2 hours, plus the day",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        },
+        {
+          "id": "ai-crew",
+          "title": "Volunteer schedule on the day",
+          "responsible": [],
+          "status": "open",
+          "deadline": "1 week before (11 Mar)",
+          "summary": "Who does what, when: build-up, check-in, stage, booths, teardown.",
+          "steps": [
+            "Make a shift plan for all organizers",
+            "Share it in Slack",
+            "Plan build-up and teardown"
+          ],
+          "due": "2027-03-11",
+          "effort": "About 2 hours",
+          "blocker": false,
+          "blocked_by": "",
+          "helpers": []
+        }
+      ]
+    }
+  ],
+  "general": {
+    "label": "Before kick-off",
+    "about": "Tasks that the whole programme depends on.",
+    "tasks": [
+      {
+        "id": "g-caseowner",
+        "title": "Sign a case owner",
+        "responsible": [],
+        "status": "open",
+        "deadline": "End of January (31 Jan)",
+        "summary": "The case owner pays 30,000 DKK plus the 25,000 DKK prize pool, hosts Workshop 1 and sends mentors to every workshop.",
+        "steps": [
+          "Follow up with Accenture and Deloitte",
+          "Send the Academy brochure",
+          "Agree the case topic and the mentors",
+          "Get it signed"
+        ],
+        "due": "2027-01-31",
+        "effort": "Ongoing until signed",
+        "blocker": true,
+        "blocked_by": "",
+        "helpers": []
+      },
+      {
+        "id": "g-hosts",
+        "title": "Confirm hosts for Workshops 1 to 3",
+        "responsible": [],
+        "status": "open",
+        "deadline": "End of January (31 Jan)",
+        "summary": "Only Workshop 4 (PwC) has a confirmed host.",
+        "steps": [
+          "Workshop 1: the case owner",
+          "Workshop 2: IBM",
+          "Workshop 3: SAP",
+          "Update this page when each one is confirmed"
+        ],
+        "due": "2027-01-31",
+        "effort": "Ongoing until confirmed",
+        "blocker": true,
+        "blocked_by": "",
+        "helpers": []
+      },
+      {
+        "id": "g-recruit",
+        "title": "Recruit the 60 students",
+        "responsible": [],
+        "status": "open",
+        "deadline": "Selection done by 7 Feb",
+        "summary": "Applications, selection and confirmation. Recruitment runs into exam season.",
+        "steps": [
+          "Open applications with a form that fits who we want",
+          "Over-recruit by about 30% because of no-shows",
+          "Ask every selected student to confirm",
+          "Keep a waiting list"
+        ],
+        "due": "2027-02-07",
+        "effort": "Ongoing, a few hours a week",
+        "blocker": true,
+        "blocked_by": "",
+        "helpers": []
+      },
+      {
+        "id": "g-team",
+        "title": "Complete the organizer list",
+        "responsible": [
+          "Lucas Fugleholm Buch"
+        ],
+        "status": "open",
+        "deadline": "Before Christmas (24 Dec)",
+        "summary": "18 of 28 organizers are on this page so far.",
+        "steps": [
+          "Collect names and roles for the remaining organizers",
+          "Add roles for Ahmad, Grzegorz and Nic"
+        ],
+        "due": "2026-12-24",
+        "effort": "About 1 hour",
+        "blocker": false,
+        "blocked_by": "",
+        "helpers": []
+      }
+    ]
+  },
+  "team": [
+    {
+      "group": "Board",
+      "people": [
+        [
+          "Nicklas Hampe",
+          "President"
+        ],
+        [
+          "Lucas Fugleholm Buch",
+          "Vice President, runs this board"
+        ],
+        [
+          "Oskar Bührmann",
+          "Board member, co-founder"
+        ],
+        [
+          "Oskar Bugge",
+          "Board member, Head of Funding"
+        ]
+      ]
+    },
+    {
+      "group": "Academy",
+      "people": [
+        [
+          "Enzo Miles-Bebber",
+          "Academy Director"
+        ],
+        [
+          "Liv Ahnlund",
+          "Partnership Manager, Academy"
+        ],
+        [
+          "Darina Starodumova",
+          "Marketing and Demand Generation"
+        ],
+        [
+          "Huda Al-Bazy",
+          "Academy Operations"
+        ]
+      ]
+    },
+    {
+      "group": "Partnerships",
+      "people": [
+        [
+          "Elias Riibe",
+          "Head of Partnerships"
+        ]
+      ]
+    },
+    {
+      "group": "Marketing",
+      "people": [
+        [
+          "Sieun Lee",
+          "Head of Marketing"
+        ],
+        [
+          "Ester",
+          "Marketing"
+        ],
+        [
+          "Laurits",
+          "Marketing"
+        ],
+        [
+          "David",
+          "Marketing"
+        ],
+        [
+          "Agnethe",
+          "Marketing"
+        ]
+      ]
+    },
+    {
+      "group": "Operations",
+      "people": [
+        [
+          "Ellen Lansfjord",
+          "Head of Operations"
+        ]
+      ]
+    },
+    {
+      "group": "Role to be added",
+      "people": [
+        [
+          "Ahmad Al Wazani",
+          ""
+        ],
+        [
+          "Grzegorz Robaczyk",
+          ""
+        ],
+        [
+          "Nic Philipps",
+          ""
+        ]
+      ]
+    }
+  ]
+}
