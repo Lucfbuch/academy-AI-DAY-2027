@@ -83,3 +83,4 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 36px}
  .rows li{align-items:flex-start}em{margin-left:0;margin-right:8px;display:inline-block}.rows .t{display:block}
 }
 .rows .btn,.rows .who{flex:none}.rows li>div{flex:1 1 auto}
+.box h3{font-size:13px;font-weight:700;color:var(--g2);margin:18px 0 2px}.box h2+h3{margin-top:6px}

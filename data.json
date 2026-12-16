@@ -1,13 +1,17 @@
 {
   "updated": "2026-12-16",
   "site_url": "https://lucfbuch.github.io/academy-AI-DAY-2027/",
-  "owner": "Lucas Fugleholm Buch",
+  "owner": "Lucas Buch",
   "signup": {
     "form_url": "",
     "task_field": "",
     "csv_url": ""
   },
   "news": [
+    {
+      "date": "2026-12-16",
+      "text": "Full team list added: all seven departments with their members."
+    },
     {
       "date": "2026-12-16",
       "text": "Dashboard now shows your own tasks, overdue and blocked work. Each task has one owner; others can join as helpers."
@@ -883,11 +887,11 @@
         "id": "g-team",
         "title": "Complete the organizer list",
         "responsible": [
-          "Lucas Fugleholm Buch"
+          "Lucas Buch"
         ],
-        "status": "open",
+        "status": "done",
         "deadline": "Before Christmas (24 Dec)",
-        "summary": "18 of 28 organizers are on this page so far.",
+        "summary": "All departments and members are now listed on the Team page.",
         "steps": [
           "Collect names and roles for the remaining organizers",
           "Add roles for Ahmad, Grzegorz and Nic"
@@ -909,8 +913,8 @@
           "President"
         ],
         [
-          "Lucas Fugleholm Buch",
-          "Vice President, runs this board"
+          "Lucas Buch",
+          "Vice President, runs this dashboard"
         ],
         [
           "Oskar Bührmann",
@@ -919,15 +923,19 @@
         [
           "Oskar Bugge",
           "Board member, Head of Funding"
+        ],
+        [
+          "Darina Starodumova",
+          "Board member"
         ]
       ]
     },
     {
-      "group": "Academy",
+      "group": "CBS AI Academy",
       "people": [
         [
           "Enzo Miles-Bebber",
-          "Academy Director"
+          "Director"
         ],
         [
           "Liv Ahnlund",
@@ -940,15 +948,77 @@
         [
           "Huda Al-Bazy",
           "Academy Operations"
+        ],
+        [
+          "Ahmad Al Wazani",
+          "Academy"
+        ],
+        [
+          "Grzegorz Piotr Robaczyk",
+          "Academy"
         ]
       ]
     },
     {
-      "group": "Partnerships",
+      "group": "Operations",
+      "people": [
+        [
+          "Ellen Lansfjord",
+          "Head of Operations"
+        ],
+        [
+          "Vanessa Begovic",
+          "Operations"
+        ],
+        [
+          "William Munch",
+          "Operations"
+        ],
+        [
+          "Clara",
+          "Operations"
+        ],
+        [
+          "Natascha",
+          "Operations"
+        ],
+        [
+          "Otto Nordraak",
+          "Operations"
+        ]
+      ]
+    },
+    {
+      "group": "Partnerships and relations",
       "people": [
         [
           "Elias Riibe",
           "Head of Partnerships"
+        ],
+        [
+          "Magnus Christoffersen",
+          "Partnerships"
+        ],
+        [
+          "Mikkel Tufto",
+          "Partnerships"
+        ],
+        [
+          "Isa Walsh",
+          "Partnerships"
+        ],
+        [
+          "Anil Sahin",
+          "Partnerships"
+        ]
+      ]
+    },
+    {
+      "group": "People and organisation",
+      "people": [
+        [
+          "Nic Philipps",
+          "Head of People and Organisation"
         ]
       ]
     },
@@ -978,28 +1048,19 @@
       ]
     },
     {
-      "group": "Operations",
+      "group": "Funding",
       "people": [
         [
-          "Ellen Lansfjord",
-          "Head of Operations"
-        ]
-      ]
-    },
-    {
-      "group": "Role to be added",
-      "people": [
-        [
-          "Ahmad Al Wazani",
-          ""
+          "Oskar Bugge",
+          "Head of Funding"
         ],
         [
-          "Grzegorz Robaczyk",
-          ""
+          "Mourits Bisgaard",
+          "Funding"
         ],
         [
-          "Nic Philipps",
-          ""
+          "David Isager",
+          "Funding"
         ]
       ]
     }

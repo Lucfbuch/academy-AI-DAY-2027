@@ -357,8 +357,8 @@ Always tell me the "Last updated" date. If it doesn't answer my question, say so
 
 My name is [your name] and my role is [your role]."""
     news = "".join(f'<li><div><span>{fdate(n["date"], weekday=False, year=True)}</span><b class="n">{E(n["text"])}</b></div></li>' for n in D["news"])
-    ppl = "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for g in D["team"] for p in g["people"])
-    n_people = sum(len(g["people"]) for g in D["team"])
+    ppl = "".join(f'<h3>{E(g["group"])}</h3><ul class="people">' + "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for p in g["people"]) + "</ul>" for g in D["team"])
+    n_people = len({p[0] for g in D["team"] for p in g["people"]})
     connected = bool(D["signup"].get("form_url"))
     signup = ("Press Take it on a task. A short form opens with the task filled in. Add your name and send it, and you show as the owner within about 15 minutes."
               if connected else "Sign-up isn't connected yet. Until it is, post the task name in the CBS AI Slack and Lucas adds you.")
@@ -368,7 +368,7 @@ My name is [your name] and my role is [your role]."""
 <p>Every task has one owner, the person who makes sure it gets done. If a task already has an owner you can offer to help, and you're listed as a helper. Want off a task, or finished one? Tell Lucas in Slack.</p>
 <p>Pick your name under "You are" and the overview shows your own tasks. It's remembered on the device you picked it on.</p>
 <p>"Blocker" means other tasks can't move until it's done. "Blocked" means the task is waiting on something else. Time estimates are rough.</p></section>
-<section class="box" id="team"><h2>Team <span>{n_people} of 28 listed</span></h2><ul class="people">{ppl}</ul></section>
+<section class="box" id="team"><h2>Team <span>{n_people} people</span></h2>{ppl}</section>
 <section class="box" id="new"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <section class="box" id="claude"><h2>Use with Claude</h2>
 <p>Create a Claude project called "CBS AI Academy 2027", paste this into its instructions, and make sure web search is on.</p>
