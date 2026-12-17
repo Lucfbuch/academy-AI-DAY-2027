@@ -144,7 +144,7 @@ def nav_items(prefix):
     for ev in D["events"]:
         a, b = owned(ev["tasks"])
         items.append((ev["id"], ev["label"] if ev["kind"] == "workshop" else ev["title"], f'{prefix}events/{ev["id"]}.html', f"{a}/{b}"))
-    items.append(("team", "Team", f"{prefix}info.html#team", ""))
+    items.append(("team", "Team", f"{prefix}team.html", ""))
     items.append(("info", "How it works", f"{prefix}info.html", ""))
     return items
 
@@ -359,6 +359,17 @@ def build_task(t, ev):
     return page(f'{t["title"]} · Academy 2027', body, p, ev["id"])
 
 
+# ---------- team page ----------
+def build_team():
+    n_people = len({p[0] for g in D["team"] for p in g["people"]})
+    groups = "".join(f'<section class="box"><h2>{E(g["group"])} <span>{len(g["people"])}</span></h2><ul class="people">'
+                     + "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for p in g["people"]) + "</ul></section>" for g in D["team"])
+    body = f"""<h1>Team</h1>
+<p class="lead">{n_people} people across {len(D["team"])} departments. Reach anyone on the CBS AI Slack.</p>
+{groups}"""
+    return page("Team · Academy 2027", body, "", "team")
+
+
 # ---------- info page ----------
 def build_info():
     url = D["site_url"]
@@ -381,7 +392,6 @@ My name is [your name] and my role is [your role]."""
 <p>Every task has one owner, the person who makes sure it gets done. If a task already has an owner you can offer to help, and you're listed as a helper. Want off a task, or finished one? Tell Lucas in Slack.</p>
 <p>Pick your name under "You are" and the overview shows your own tasks. It's remembered on the device you picked it on.</p>
 <p>"Blocker" means other tasks can't move until it's done. "Blocked" means the task is waiting on something else. Time estimates are rough.</p></section>
-<section class="box" id="team"><h2>Team <span>{n_people} people</span></h2>{ppl}</section>
 <section class="box" id="new"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <section class="box" id="claude"><h2>Use with Claude</h2>
 <p>Create a Claude project called "CBS AI Academy 2027", paste this into its instructions, and make sure web search is on.</p>
@@ -462,6 +472,7 @@ def main():
     w = lambda path, s: open(os.path.join(OUT, path), "w", encoding="utf-8").write(s)
     w("index.html", build_index())
     w("info.html", build_info())
+    w("team.html", build_team())
     g = D["general"]
     gev = {"id": "before", "label": g["label"], "about": g["about"], "tasks": g["tasks"]}
     for ev in D["events"] + [gev]:
