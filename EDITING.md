@@ -75,3 +75,7 @@ A task everyone works toward (for example "Sign a case owner") gets `"shared": t
 ## Partners, hosts and speakers
 
 Only name a company or person on the dashboard once they are confirmed. Leads that are potential, contacted or in negotiation stay off the page; write "Not confirmed yet" instead.
+
+## Things that disappear by themselves
+
+The day after its date has passed, a workshop leaves the menu and the overview (it moves to "Already held" on How it works). A key fact with `{"text": "...", "until": "2026-12-28"}` and a task with `"expires": true` and a `due` date disappear the same way. Ordinary tasks never disappear: they turn Overdue instead.

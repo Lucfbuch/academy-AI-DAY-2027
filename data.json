@@ -50,7 +50,8 @@
   },
   {
    "date": "2026-12-03",
-   "text": "Kick-off for everyone in CBS AI: Mon 28 Dec, 17:00-18:00, online."
+   "text": "Kick-off for everyone in CBS AI: Mon 28 Dec, 17:00-18:00, online.",
+   "until": "2026-12-28"
   },
   {
    "date": "2026-11",
@@ -1249,7 +1250,8 @@
     "blocker": false,
     "blocked_by": "",
     "helpers": [],
-    "dept": "Operations"
+    "dept": "Operations",
+    "expires": true
    },
    {
     "id": "g-format",
@@ -1596,8 +1598,14 @@
   ]
  },
  "facts": [
-  "Kick-off for the whole organisation: Mon 28 Dec 2026, 17:00-18:00, online. Everyone is expected to join live.",
-  "Applications for the Academy are planned to open on 29 Dec 2026, through our own recruitment platform.",
+  {
+   "text": "Kick-off for the whole organisation: Mon 28 Dec 2026, 17:00-18:00, online. Everyone is expected to join live.",
+   "until": "2026-12-28"
+  },
+  {
+   "text": "Applications for the Academy are planned to open on 29 Dec 2026, through our own recruitment platform.",
+   "until": "2026-12-29"
+  },
   "60 spots, CBS students only. A diploma requires attending at least three of the four workshops.",
   "AI Day is open to students from all universities. Ovnhallen holds 600; we aim for at least 400 and plan for 400.",
   "Workshops run 17:00-20:30 (Workshop 4 until 20:45). The programmes are drafts by Grzegorz, who owns learning and workshop content.",

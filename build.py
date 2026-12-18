@@ -10,13 +10,19 @@ Reads data.json (and, if configured, the sign-up sheet) and writes the site to .
 Run:  python3 build.py
 """
 import csv, html, io, json, os, shutil, urllib.parse, urllib.request
-from datetime import date
+from datetime import datetime, date
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
 D = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
 E = html.escape
-TODAY = date.today()
+try:
+    from zoneinfo import ZoneInfo
+    TODAY = datetime.now(ZoneInfo("Europe/Copenhagen")).date()
+except Exception:
+    TODAY = date.today()
+if os.environ.get("ACADEMY_TODAY"):  # for testing: pretend it is another day
+    TODAY = date(*map(int, os.environ["ACADEMY_TODAY"].split("-")))
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
 DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 STATUS = {"confirmed": "Confirmed", "potential": "Potential", "open": "Open"}
@@ -84,6 +90,23 @@ def normalise():
         if len(t["responsible"]) > 1:
             t["helpers"] = t["responsible"][1:] + t["helpers"]
             t["responsible"] = t["responsible"][:1]
+    # Things with a date disappear the day after it has passed.
+    day = lambda x: date(*map(int, x.split("-")))
+    facts = []
+    for f in D.get("facts", []):
+        if isinstance(f, dict):
+            if f.get("until") and day(f["until"]) < TODAY:
+                continue
+            f = f["text"]
+        facts.append(f)
+    D["facts"] = facts
+    D["news"] = [n for n in D["news"] if not (n.get("until") and day(n["until"]) < TODAY)]
+    for holder in D["events"] + [D["general"]]:
+        holder["tasks"] = [t for t in holder["tasks"] if not (t.get("expires") and t.get("due") and day(t["due"]) < TODAY)]
+    D["past"] = [e for e in D["events"] if day(e["date"]) < TODAY]
+    D["events"] = [e for e in D["events"] if day(e["date"]) >= TODAY]
+    if not D["events"]:
+        D["events"] = [D["past"].pop()]
 
 
 def signup_href(t, prefix=""):
@@ -437,6 +460,7 @@ def brand_txt():
 # ---------- team page ----------
 def build_team():
     n_people = len({p[0] for g in D["team"] for p in g["people"]})
+    past_html = ('<section class="box"><h2>Already held</h2><ul class="rows">' + "".join(f'<li><div><a class="t" href="events/{e["id"]}.html">{E(e["label"])}: {E(e["title"])}</a><span>{fdate(e["date"], year=True)}</span></div></li>' for e in D["past"]) + "</ul></section>") if D["past"] else ""
     groups = "".join(f'<section class="box"><h2>{E(g["group"])} <span>{len(g["people"])}</span></h2><ul class="people">'
                      + "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for p in g["people"]) + "</ul></section>" for g in D["team"])
     body = f"""<h1>Team</h1>
@@ -465,6 +489,7 @@ My name is [your name] and my role is [your role]. When I say "my tasks" or "wha
     news = "".join(f'<li><div><span>{fdate(n["date"], weekday=False, year=True)}</span><b class="n">{E(n["text"])}</b></div></li>' for n in D["news"])
     ppl = "".join(f'<h3>{E(g["group"])}</h3><ul class="people">' + "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for p in g["people"]) + "</ul>" for g in D["team"])
     n_people = len({p[0] for g in D["team"] for p in g["people"]})
+    past_html = ('<section class="box"><h2>Already held</h2><ul class="rows">' + "".join(f'<li><div><a class="t" href="events/{e["id"]}.html">{E(e["label"])}: {E(e["title"])}</a><span>{fdate(e["date"], year=True)}</span></div></li>' for e in D["past"]) + "</ul></section>") if D["past"] else ""
     body = f"""<h1>How it works</h1>
 <section class="box" id="signup"><h2>Who updates the dashboard</h2>
 <p>The lead organizers keep it up to date: {E(editors())}. They set who owns each task and how far it is.</p>
@@ -472,6 +497,7 @@ My name is [your name] and my role is [your role]. When I say "my tasks" or "wha
 <p>Every task has one owner, the person who makes sure it gets done. Others can be listed as helpers. A few tasks are shared goals that the whole team works toward; they show "Everyone" as owner.</p>
 <p>Status goes from "Needs an owner" to "Not started", "In progress" and "Done". "Blocker" means other tasks can't move until it's done. "Blocked" means the task is waiting on something else. Time estimates are rough.</p>
 <p>Pick your name under "You are" and the overview shows your own tasks. It's remembered on the device you picked it on.</p></section>
+{past_html}
 <section class="box" id="new"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <section class="box" id="claude"><h2>Use with Claude</h2>
 <p>Create a Claude project called "CBS AI Academy 2027", paste this into its instructions, and make sure web search is on.</p>
@@ -545,6 +571,10 @@ def build_txt():
         L.append("Tasks:")
         L += tasks_txt(ev["tasks"])
         L.append("")
+    if D["past"]:
+        L.append("== ALREADY HELD ==")
+        L += [f"- {e['label']}: {e['title']}, {fdate(e['date'], year=True)}" for e in D["past"]]
+        L.append("")
     L.append(f"== {D['general']['label'].upper()} ==")
     L.append(D["general"]["about"])
     L += tasks_txt(D["general"]["tasks"])
@@ -576,7 +606,7 @@ def main():
         shutil.copytree(os.path.join(ROOT, "brand"), os.path.join(OUT, "brand"), ignore=shutil.ignore_patterns("README.txt"))
     g = D["general"]
     gev = {"id": "before", "label": g["label"], "about": g["about"], "tasks": g["tasks"]}
-    for ev in D["events"] + [gev]:
+    for ev in D["events"] + D["past"] + [gev]:
         w(f'events/{ev["id"]}.html', build_event(ev))
         for t in ev["tasks"]:
             w(f'tasks/{t["id"]}.html', build_task(t, ev))

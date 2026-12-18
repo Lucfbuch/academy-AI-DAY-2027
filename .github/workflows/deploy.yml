@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: "*/15 * * * *"   # picks up new sign-ups from the Google Form sheet
+    - cron: "17 * * * *"   # hourly rebuild, so things whose date has passed drop off
   workflow_dispatch:
 
 permissions:
