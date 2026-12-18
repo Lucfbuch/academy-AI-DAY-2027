@@ -2,7 +2,7 @@
 
 Internal dashboard for the CBS AI Academy 2027 and AI Day organizers. A green menu on the left lists the workshops and AI Day. The overview greets each person by name and shows their own tasks, a countdown to the next event, open tasks to take and what needs attention. Every task has its own page.
 
-Everything comes from one file, `data.json`. Edit that file and the site rebuilds itself.
+Everything comes from one file, `data.json`. Edit that file and the site rebuilds itself. Lead organizers: see `EDITING.md` for how to update tasks.
 
 ## What's in here
 
@@ -23,27 +23,6 @@ The built site contains `index.html` (the list), `events/<id>.html` (one page pe
 3. In the repository, go to Settings → Pages. Under "Build and deployment", set Source to **GitHub Actions**.
 4. Go to the Actions tab and wait for the green tick. The board is live at `https://<your-username>.github.io/academy-AI-DAY-2027/`.
 5. If your username isn't `lucfbuch`, change `site_url` at the top of `data.json`.
-
-## One-time setup: sign-ups (15 minutes)
-
-A GitHub page can't save clicks by itself. Pressing "Take it" therefore opens a Google Form with the task already filled in. The person adds their name and sends it, and the dashboard shows the name within about 15 minutes. The first person to sign up for a task becomes its owner; anyone after that is listed as a helper.
-
-1. Create a Google Form with two short-answer questions, named exactly **Your name** and **Task**.
-2. Under Responses, link the form to a new Google Sheet.
-3. In the Sheet, go to File → Share → Publish to web. Pick the responses tab and **Comma-separated values (.csv)**, then publish. Copy the link.
-4. In the Form, open the menu (⋮) → Get pre-filled link. Type `x` in Task, click "Get link" and copy it. The link contains something like `entry.123456789=x`.
-5. Fill in `signup` in `data.json`:
-   ```json
-   "signup": {
-     "form_url": "https://docs.google.com/forms/d/e/XXXX/viewform",
-     "task_field": "entry.123456789",
-     "csv_url": "https://docs.google.com/spreadsheets/d/e/XXXX/pub?gid=0&single=true&output=csv"
-   }
-   ```
-   `form_url` is the pre-filled link up to and including `viewform`.
-6. Commit. From then on, sign-ups appear on the board by themselves.
-
-To take someone off a task, delete their row in the Sheet. If you typed their name into `data.json`, remove it there too.
 
 ## Everyday editing
 

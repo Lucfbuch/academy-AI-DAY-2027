@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "site_url": "https://lucfbuch.github.io/academy-AI-DAY-2027/",
   "owner": "Lucas Buch",
   "signup": {
@@ -8,6 +8,10 @@
     "csv_url": ""
   },
   "news": [
+    {
+      "date": "2026-12-18",
+      "text": "Tasks are now updated by the lead organizers (Enzo, Nicklas, Lucas). Tell one of them to take a task or report progress. Each task shows its status."
+    },
     {
       "date": "2026-12-16",
       "text": "Tasks are now grouped by department on every workshop page: Partnerships, Operations, Marketing and Funding."
@@ -1103,5 +1107,10 @@
         ]
       ]
     }
+  ],
+  "editors": [
+    "Enzo Miles-Bebber",
+    "Nicklas Hampe",
+    "Lucas Buch"
   ]
 }

@@ -119,7 +119,13 @@ def status(t):
         return "Blocked"
     if is_overdue(t):
         return "Overdue"
-    return "Has an owner" if owner(t) else "Needs an owner"
+    if t.get("status") == "in_progress":
+        return "In progress"
+    return "Not started" if owner(t) else "Needs an owner"
+
+
+def editors():
+    return ", ".join(D.get("editors", [])[:-1]) + (" or " if len(D.get("editors", [])) > 1 else "") + (D.get("editors") or ["Lucas"])[-1]
 
 
 def owned(tasks):
@@ -209,12 +215,11 @@ def task_rows(tasks, prefix, ev_of=None, limit=None):
     for t in list(tasks)[:limit]:
         o = owner(t)
         meta = " · ".join(x for x in [E(ev_of[t["id"]]) if ev_of else "", E(t["deadline"]), E(t.get("effort", ""))] if x)
-        if is_done(t):
-            right = '<span class="who">Done</span>'
-        elif o:
-            right = f'<span class="who">{E(o)}{" +" + str(len(t["helpers"])) if t["helpers"] else ""}</span>'
+        st = status(t)
+        if o:
+            right = f'<span class="who">{E(o)}{" +" + str(len(t["helpers"])) if t["helpers"] else ""}<small class="{"ok" if st == "Done" else "r" if st in ("Blocked", "Overdue") else ""}">{st}</small></span>'
         else:
-            right = f'<a class="btn" href="{E(signup_href(t, prefix))}">Take it</a>'
+            right = '<span class="who none">No owner yet</span>'
         out.append(f'<li><div><a class="t" href="{prefix}tasks/{t["id"]}.html">{E(t["title"])}</a>{tags(t)}<span>{meta}</span></div>{right}</li>')
     return f'<ul class="rows">{"".join(out)}</ul>'
 
@@ -244,7 +249,7 @@ def build_index():
     news = "".join(f'<li><div><span>{fdate(n["date"], weekday=False, year=True)}</span><b class="n">{E(n["text"])}</b></div></li>' for n in D["news"][:3])
 
     js_tasks = [{"id": t["id"], "title": t["title"], "ev": ev_of[t["id"]], "due": t["deadline"], "effort": t.get("effort", ""),
-                 "owner": owner(t), "helpers": t["helpers"], "flag": status(t) if status(t) in ("Overdue", "Blocked") else ""}
+                 "owner": owner(t), "helpers": t["helpers"], "flag": status(t) if status(t) in ("Overdue", "Blocked") else "", "st": status(t)}
                 for t in tasks if not is_done(t)]
     blob = json.dumps({"tasks": js_tasks, "open": len(no_owner)}, ensure_ascii=False).replace("</", "<\\/")
 
@@ -255,7 +260,7 @@ def build_index():
 <a class="box next" href="events/{nxt["id"]}.html"><h2>Next up</h2><div class="big"><span id="cd" data-d="{nxt["date"]}">{days}</span> <span id="cdu">days</span></div><p>{E(nxt_line)}</p></a>
 </div>
 <div class="row">
-<section class="box"><h2>Open in {E(ev_name(nxt))}</h2>{open_html}{more}</section>
+<section class="box"><h2>Needs an owner in {E(ev_name(nxt))}</h2>{open_html}{more}</section>
 <section class="box"><h2>Needs attention</h2>{attn_html}</section>
 </div>
 <section class="box"><h2>What's new</h2><ul class="rows">{news}</ul></section>
@@ -275,13 +280,13 @@ function render(){{
   if(!me){{document.getElementById('sub').textContent=need;box.appendChild(el('p','empty','Pick your name under "You are" to see your tasks. It is remembered on this device.'));return;}}
   const own=data.tasks.filter(t=>t.owner&&same(t.owner,me)),help=data.tasks.filter(t=>t.helpers.some(h=>same(h,me)));
   document.getElementById('sub').textContent='You own '+own.length+(own.length===1?' task. ':' tasks. ')+need;
-  if(!own.length&&!help.length){{box.appendChild(el('p','empty','You have no tasks yet. Take one from the lists below.'));return;}}
+  if(!own.length&&!help.length){{box.appendChild(el('p','empty','You have no tasks yet. See what needs an owner below and tell a lead organizer.'));return;}}
   const ul=el('ul','rows');
   for(const t of own.concat(help)){{
     const li=el('li'),dv=el('div'),a=el('a','t',t.title);a.href='tasks/'+t.id+'.html';dv.appendChild(a);
     if(t.flag)dv.appendChild(el('em','r',t.flag));
     dv.appendChild(el('span','',[t.ev,t.due,t.effort].filter(Boolean).join(' · ')));
-    li.appendChild(dv);li.appendChild(el('span','who',own.includes(t)?'Owner':'Helping'));ul.appendChild(li);
+    li.appendChild(dv);li.appendChild(el('span','who',own.includes(t)?t.st:'Helping'));ul.appendChild(li);
   }}
   box.appendChild(ul);
 }}
@@ -332,12 +337,7 @@ def build_task(t, ev):
     o = owner(t)
     st = status(t)
     red = st in ("Overdue", "Blocked")
-    if is_done(t):
-        btn = ""
-    elif o:
-        btn = f'<a class="btn light" href="{E(signup_href(t, p))}">Offer to help</a>'
-    else:
-        btn = f'<a class="btn light" href="{E(signup_href(t, p))}">Take it</a>'
+    btn = "" if o else f'<p class="hint">Want this task? Tell {E(editors())}.</p>'
     helpers = f'<dt>Helping</dt><dd>{E(", ".join(t["helpers"]))}</dd>' if t["helpers"] else ""
     blocked = f'<p class="alert">Blocked: {E(t["blocked_by"])}</p>' if is_blocked(t) else ""
     blocker = '<p class="note">Blocker: other tasks can\'t move until this one is done.</p>' if t.get("blocker") and not is_done(t) else ""
@@ -383,15 +383,13 @@ My name is [your name] and my role is [your role]."""
     news = "".join(f'<li><div><span>{fdate(n["date"], weekday=False, year=True)}</span><b class="n">{E(n["text"])}</b></div></li>' for n in D["news"])
     ppl = "".join(f'<h3>{E(g["group"])}</h3><ul class="people">' + "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for p in g["people"]) + "</ul>" for g in D["team"])
     n_people = len({p[0] for g in D["team"] for p in g["people"]})
-    connected = bool(D["signup"].get("form_url"))
-    signup = ("Press Take it on a task. A short form opens with the task filled in. Add your name and send it, and you show as the owner within about 15 minutes."
-              if connected else "Sign-up isn't connected yet. Until it is, post the task name in the CBS AI Slack and Lucas adds you.")
     body = f"""<h1>How it works</h1>
-<section class="box" id="signup"><h2>Taking a task</h2>
-<p>{signup}</p>
-<p>Every task has one owner, the person who makes sure it gets done. If a task already has an owner you can offer to help, and you're listed as a helper. Want off a task, or finished one? Tell Lucas in Slack.</p>
-<p>Pick your name under "You are" and the overview shows your own tasks. It's remembered on the device you picked it on.</p>
-<p>"Blocker" means other tasks can't move until it's done. "Blocked" means the task is waiting on something else. Time estimates are rough.</p></section>
+<section class="box" id="signup"><h2>Who updates the dashboard</h2>
+<p>The lead organizers keep it up to date: {E(editors())}. They set who owns each task and how far it is.</p>
+<p>Want a task, started one, or finished one? Tell one of them in Slack and they update it here.</p>
+<p>Every task has one owner, the person who makes sure it gets done. Others can be listed as helpers.</p>
+<p>Status goes from "Needs an owner" to "Not started", "In progress" and "Done". "Blocker" means other tasks can't move until it's done. "Blocked" means the task is waiting on something else. Time estimates are rough.</p>
+<p>Pick your name under "You are" and the overview shows your own tasks. It's remembered on the device you picked it on.</p></section>
 <section class="box" id="new"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <section class="box" id="claude"><h2>Use with Claude</h2>
 <p>Create a Claude project called "CBS AI Academy 2027", paste this into its instructions, and make sure web search is on.</p>
@@ -413,7 +411,8 @@ def build_txt():
          f"Last updated: {fdate(D['updated'], year=True)}",
          f"Dashboard: {D['site_url']}",
          "Words used: Confirmed = agreed. Potential = almost confirmed, not signed. Open = nobody yet.",
-         "Every task has one owner. Others can be helpers. A task with no owner is open for sign-up.",
+         "Every task has one owner. Others can be helpers. A task with no owner is open: tell a lead organizer to take it.",
+         "Task status: Needs an owner, Not started, In progress, Done. Blocked and Overdue override these.",
          "Blocker = other tasks depend on it. Blocked = waiting on something else. Time estimates are rough.",
          f"Summary: {len(tasks)} tasks, {sum(1 for t in tasks if not owner(t) and not is_done(t))} without an owner, "
          f"{sum(1 for t in tasks if is_overdue(t))} overdue, {sum(1 for t in tasks if is_blocked(t))} blocked.", ""]
@@ -425,7 +424,7 @@ def build_txt():
         out = []
         for t in ts:
             out.append(f"  * [{t['id']}] {t['title']}" + (" (BLOCKER)" if t.get("blocker") else ""))
-            line = f"    Department: {t.get('dept', 'Other')} | Owner: {owner(t) or 'NOBODY YET (open for sign-up)'}"
+            line = f"    Department: {t.get('dept', 'Other')} | Owner: {owner(t) or 'NOBODY YET (open)'}"
             if t["helpers"]:
                 line += f" | Helpers: {', '.join(t['helpers'])}"
             out.append(line + f" | Status: {status(t)} | Deadline: {t['deadline']} | Time needed: {t.get('effort') or 'not estimated'}")
@@ -457,7 +456,7 @@ def build_txt():
     for g in D["team"]:
         L.append(g["group"] + ": " + "; ".join(p[0] + (f" ({p[1]})" if p[1] else "") for p in g["people"]))
     L.append("")
-    L.append("To take a task, use the Take it button on the dashboard, or tell Lucas in the CBS AI Slack.")
+    L.append(f"The dashboard is updated by the lead organizers: {editors()}. To take a task, report progress or mark a task done, tell one of them.")
     return "\n".join(L) + "\n"
 
 
