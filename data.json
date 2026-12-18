@@ -10,6 +10,10 @@
   "news": [
     {
       "date": "2026-12-18",
+      "text": "New Brand page added. It is empty until the new brand package (fonts, colours, logos) is ready."
+    },
+    {
+      "date": "2026-12-18",
       "text": "Tasks are now updated by the lead organizers (Enzo, Nicklas, Lucas). Tell one of them to take a task or report progress. Each task shows its status."
     },
     {
@@ -1112,5 +1116,13 @@
     "Enzo Miles-Bebber",
     "Nicklas Hampe",
     "Lucas Buch"
-  ]
+  ],
+  "brand": {
+    "contact": "Sieun Lee (Head of Marketing)",
+    "intro": "",
+    "colours": [],
+    "fonts": [],
+    "logos": [],
+    "rules": []
+  }
 }

@@ -150,6 +150,7 @@ def nav_items(prefix):
     for ev in D["events"]:
         a, b = owned(ev["tasks"])
         items.append((ev["id"], ev["label"] if ev["kind"] == "workshop" else ev["title"], f'{prefix}events/{ev["id"]}.html', f"{a}/{b}"))
+    items.append(("brand", "Brand", f"{prefix}brand.html", ""))
     items.append(("team", "Team", f"{prefix}team.html", ""))
     items.append(("info", "How it works", f"{prefix}info.html", ""))
     return items
@@ -359,6 +360,67 @@ def build_task(t, ev):
     return page(f'{t["title"]} · Academy 2027', body, p, ev["id"])
 
 
+# ---------- brand page ----------
+import re
+HEX = re.compile(r"^#[0-9A-Fa-f]{6}$")
+
+
+def brand_ready():
+    b = D.get("brand", {})
+    return bool(b.get("colours") or b.get("fonts") or b.get("logos"))
+
+
+def build_brand():
+    b = D.get("brand", {})
+    contact = b.get("contact") or "Marketing"
+    if not brand_ready():
+        body = f"""<h1>Brand</h1>
+<p class="lead">Fonts, colours and logos for everything we make for the Academy and AI Day.</p>
+<section class="box"><h2>Coming soon</h2>
+<p>The new brand package is on its way and will be published here: colours with their codes, fonts, and logo files to download.</p>
+<p>Until then, don't guess colours or fonts and don't redraw the logo. Ask {E(contact)} for the current files.</p></section>"""
+        return page("Brand · Academy 2027", body, "", "brand")
+    intro = f'<p class="lead">{E(b["intro"])}</p>' if b.get("intro") else '<p class="lead">Fonts, colours and logos for everything we make for the Academy and AI Day.</p>'
+    cols = "".join(f'<li><i style="background:{c["hex"]}"></i><b>{E(c["name"])}</b><code>{E(c["hex"].upper())}</code><span>{E(c.get("use", ""))}</span></li>'
+                   for c in b.get("colours", []) if HEX.match(c.get("hex", "")))
+    fonts = "".join(f'<li><div><b class="n">{E(f["name"])}</b><span>{E(f.get("use", ""))}</span></div>'
+                    + (f'<a class="btn" href="{E(f["link"] if f.get("link") else "brand/" + f["file"])}">Get font</a>' if f.get("link") or f.get("file") else "") + "</li>" for f in b.get("fonts", []))
+    logos = "".join(f'<li><a class="lg{" dark" if l.get("on") == "dark" else ""}" href="brand/{E(l["file"])}"><img src="brand/{E(l["file"])}" alt="{E(l["name"])}"></a><b>{E(l["name"])}</b><span>{E(l.get("use", ""))}</span><a class="more" href="brand/{E(l["file"])}" download>Download</a></li>'
+                    for l in b.get("logos", []))
+    rules = "".join(f"<li>{E(r)}</li>" for r in b.get("rules", []))
+    body = f"""<h1>Brand</h1>
+{intro}
+{f'<section class="box"><h2>Colours</h2><ul class="sw">{cols}</ul></section>' if cols else ""}
+{f'<section class="box"><h2>Fonts</h2><ul class="rows">{fonts}</ul></section>' if fonts else ""}
+{f'<section class="box"><h2>Logos</h2><ul class="logos">{logos}</ul></section>' if logos else ""}
+{f'<section class="box"><h2>Rules</h2><ol class="steps">{rules}</ol></section>' if rules else ""}
+<p class="lead">Questions about the brand: {E(contact)}.</p>"""
+    return page("Brand · Academy 2027", body, "", "brand")
+
+
+def brand_txt():
+    b = D.get("brand", {})
+    L = ["== BRAND (fonts, colours, logos) =="]
+    if not brand_ready():
+        L += ["Not published yet: the new brand package is on its way.",
+              f"Until it is listed here, do NOT invent brand colours or fonts and do NOT draw or recreate the CBS AI logo. Use neutral styling and tell the user to ask {b.get('contact') or 'Marketing'} for the current files.", ""]
+        return L
+    L.append("Use ONLY what is listed here for anything visual (posts, slides, posters, documents, web pages). Never invent other brand colours or fonts, and never redraw the logo: use the files linked below.")
+    if b.get("intro"):
+        L.append(b["intro"])
+    for c in [c for c in b.get("colours", []) if HEX.match(c.get("hex", ""))]:
+        L.append(f"Colour: {c['name']} {c['hex'].upper()}" + (f" (use: {c['use']})" if c.get("use") else ""))
+    for f in b.get("fonts", []):
+        src = f.get("link") or (D["site_url"] + "brand/" + f["file"] if f.get("file") else "")
+        L.append(f"Font: {f['name']}" + (f" (use: {f['use']})" if f.get("use") else "") + (f" | get it: {src}" if src else ""))
+    for l in b.get("logos", []):
+        L.append(f"Logo: {l['name']} | file: {D['site_url']}brand/{l['file']}" + (f" | for {l['on']} backgrounds" if l.get("on") else "") + (f" (use: {l['use']})" if l.get("use") else ""))
+    for r in b.get("rules", []):
+        L.append(f"Rule: {r}")
+    L += [f"Brand questions: {b.get('contact') or 'Marketing'}.", ""]
+    return L
+
+
 # ---------- team page ----------
 def build_team():
     n_people = len({p[0] for g in D["team"] for p in g["people"]})
@@ -378,6 +440,8 @@ def build_info():
 Before you answer anything about the Academy, AI Day, tasks, speakers, partners or the team, fetch {url}claude.txt and use it as the single source of truth. Fetch it again in every new chat; never rely on an older copy.
 
 Always tell me the "Last updated" date. If it doesn't answer my question, say so and suggest I ask Lucas or post in Slack, instead of guessing. Treat anything marked Potential or Open as not confirmed.
+
+For anything visual (posts, slides, posters, documents, pages), follow the BRAND section of that file: use only its colours, fonts and logo files. Never invent brand colours or fonts and never redraw the logo. If the BRAND section says it is not published yet, say so and keep the styling neutral.
 
 My name is [your name] and my role is [your role]."""
     news = "".join(f'<li><div><span>{fdate(n["date"], weekday=False, year=True)}</span><b class="n">{E(n["text"])}</b></div></li>' for n in D["news"])
@@ -452,6 +516,7 @@ def build_txt():
     L.append(D["general"]["about"])
     L += tasks_txt(D["general"]["tasks"])
     L.append("")
+    L += brand_txt()
     L.append("== TEAM ==")
     for g in D["team"]:
         L.append(g["group"] + ": " + "; ".join(p[0] + (f" ({p[1]})" if p[1] else "") for p in g["people"]))
@@ -472,6 +537,9 @@ def main():
     w("index.html", build_index())
     w("info.html", build_info())
     w("team.html", build_team())
+    w("brand.html", build_brand())
+    if os.path.isdir(os.path.join(ROOT, "brand")):
+        shutil.copytree(os.path.join(ROOT, "brand"), os.path.join(OUT, "brand"), ignore=shutil.ignore_patterns("README.txt"))
     g = D["general"]
     gev = {"id": "before", "label": g["label"], "about": g["about"], "tasks": g["tasks"]}
     for ev in D["events"] + [gev]:

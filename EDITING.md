@@ -34,6 +34,34 @@ Ask Claude to change `data.json`, update the `updated` date and commit to `main`
 
 Host, speakers, time and place for each workshop are at the top of that workshop's block. Status words there are `confirmed`, `potential` and `open`.
 
+## Brand: fonts, colours and logos
+
+The Brand page and the brand section that everyone's Claude reads both come from `"brand"` in `data.json`. It starts empty and shows "Coming soon".
+
+1. Upload the logo files (SVG and PNG) to the `brand` folder in this repository. Only add font files you are allowed to share publicly; otherwise link to where people get them.
+2. Fill in `"brand"`:
+
+```json
+"brand": {
+  "contact": "Sieun Lee (Head of Marketing)",
+  "intro": "One line on the look and feel.",
+  "colours": [
+    {"name": "Primary blue", "hex": "#000000", "use": "Backgrounds and headlines"}
+  ],
+  "fonts": [
+    {"name": "Font name Bold", "use": "Headlines", "link": "https://fonts.google.com/..."},
+    {"name": "Font name Regular", "use": "Body text", "file": "FontName-Regular.ttf"}
+  ],
+  "logos": [
+    {"name": "Logo, dark", "file": "cbs-ai-logo-dark.svg", "on": "light", "use": "On white or light backgrounds"},
+    {"name": "Logo, white", "file": "cbs-ai-logo-white.svg", "on": "dark", "use": "On dark backgrounds"}
+  ],
+  "rules": ["Keep clear space around the logo", "Never stretch or recolour the logo"]
+}
+```
+
+Colours need a six-digit hex code. `file` names must match the files in the `brand` folder exactly. `on` is `light` or `dark`: the background the logo is made for.
+
 ## If something goes wrong
 
 - Keep every quote mark and comma. A missing one stops the update; the dashboard then keeps showing the last working version, so nothing breaks for the team.
