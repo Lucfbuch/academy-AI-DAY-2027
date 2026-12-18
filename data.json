@@ -10,6 +10,10 @@
  "news": [
   {
    "date": "2026-12-18",
+   "text": "New task heading: Learning programme, for the content of the workshops (format, outlines, materials, pitch format)."
+  },
+  {
+   "date": "2026-12-18",
    "text": "Big update from Slack and the shared plans: workshop programmes and times, new AI Day tasks from the operations plan, key facts on the front page."
   },
   {
@@ -536,7 +540,7 @@
      "blocker": false,
      "blocked_by": "",
      "helpers": [],
-     "dept": "Partnerships"
+     "dept": "Learning programme"
     },
     {
      "id": "w3-students",
@@ -721,7 +725,7 @@
      "blocker": false,
      "blocked_by": "",
      "helpers": [],
-     "dept": "Operations"
+     "dept": "Learning programme"
     },
     {
      "id": "w4-students",
@@ -1299,7 +1303,7 @@
     "blocker": false,
     "blocked_by": "",
     "helpers": [],
-    "dept": "Partnerships"
+    "dept": "Learning programme"
    },
    {
     "id": "g-volunteers",

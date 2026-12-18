@@ -301,7 +301,7 @@ render();document.addEventListener('me',render);
     return page("Academy 2027 · Organizer dashboard", body, "", "overview")
 
 
-DEPTS = ["Partnerships", "Operations", "Marketing", "Funding"]
+DEPTS = ["Learning programme", "Partnerships", "Operations", "Marketing", "Funding"]
 
 
 def dept_groups(tasks, prefix):
