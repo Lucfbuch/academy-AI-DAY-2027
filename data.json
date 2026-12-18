@@ -10,7 +10,7 @@
   "news": [
     {
       "date": "2026-12-18",
-      "text": "New Brand page added. It is empty until the new brand package (fonts, colours, logos) is ready."
+      "text": "Brand page is live with the rebrand round 1: colours, typeface, the temporary CBS AI wordmark and usage rules."
     },
     {
       "date": "2026-12-18",
@@ -1119,10 +1119,70 @@
   ],
   "brand": {
     "contact": "Sieun Lee (Head of Marketing)",
-    "intro": "",
-    "colours": [],
-    "fonts": [],
-    "logos": [],
-    "rules": []
+    "intro": "CBS AI rebrand, round 1 (December 2026). The logo is temporary and the logomark is on hold, so this can still change.",
+    "colours": [
+      {
+        "name": "Navy",
+        "hex": "#03203D",
+        "use": "Main dark colour: backgrounds, and text on cream"
+      },
+      {
+        "name": "Plum",
+        "hex": "#660032",
+        "use": "Equal to navy: backgrounds, tiles and thin rules"
+      },
+      {
+        "name": "Cream",
+        "hex": "#F0E5DB",
+        "use": "Light background, and text on navy or plum"
+      },
+      {
+        "name": "Orange",
+        "hex": "#F7502D",
+        "use": "Small accent only"
+      }
+    ],
+    "fonts": [
+      {
+        "name": "Halidary Regular",
+        "use": "Headlines, titles and the CBS AI wordmark",
+        "link": "https://www.myfonts.com/collections/halidary-font-rantau-type"
+      }
+    ],
+    "logos": [
+      {
+        "name": "Wordmark, navy (SVG)",
+        "file": "cbs-ai-wordmark-navy.svg",
+        "on": "light",
+        "use": "On cream or other light backgrounds"
+      },
+      {
+        "name": "Wordmark, cream (SVG)",
+        "file": "cbs-ai-wordmark-cream.svg",
+        "on": "dark",
+        "use": "On navy, plum or the dark gradients"
+      },
+      {
+        "name": "Wordmark, navy (PNG)",
+        "file": "cbs-ai-wordmark-navy.png",
+        "on": "light",
+        "use": "Transparent PNG for light backgrounds"
+      },
+      {
+        "name": "Wordmark, cream (PNG)",
+        "file": "cbs-ai-wordmark-cream.png",
+        "on": "dark",
+        "use": "Transparent PNG for dark backgrounds"
+      }
+    ],
+    "rules": [
+      "The logo for now is the wordmark \"CBS AI\" set in Halidary Regular. It is temporary. Do not add a symbol or logomark: that part is on hold.",
+      "Navy and plum are used as equals. Cream is the light background. Orange is a small accent only.",
+      "Backgrounds can be flat colour or one of three grainy gradients: G03 (navy to lighter blue), G06 Dusk (deep navy) and G08 (orange to plum, a soft peach).",
+      "The title \"CBS AI Academy\" appears only where orange is used, on the G08 background or with an orange label.",
+      "Small labels (date, venue, event type) are set in a monospaced font, in capitals, with a centre dot between items, for example \"DATE · VENUE\".",
+      "A short plum line can sit above or beside the wordmark on cream.",
+      "Sizes: Instagram post 1080×1080, Instagram story 1080×1920, Facebook cover 820×312 (logo to the right, clear of the profile picture), LinkedIn banner 1584×396, LinkedIn link post 1200×627, Slack icon 512×512."
+    ]
   }
 }

@@ -415,6 +415,11 @@ def brand_txt():
         L.append(f"Font: {f['name']}" + (f" (use: {f['use']})" if f.get("use") else "") + (f" | get it: {src}" if src else ""))
     for l in b.get("logos", []):
         L.append(f"Logo: {l['name']} | file: {D['site_url']}brand/{l['file']}" + (f" | for {l['on']} backgrounds" if l.get("on") else "") + (f" (use: {l['use']})" if l.get("use") else ""))
+    svgs = [l for l in b.get("logos", []) if l["file"].endswith(".svg") and os.path.isfile(os.path.join(ROOT, "brand", l["file"]))
+            and os.path.getsize(os.path.join(ROOT, "brand", l["file"])) < 8000]
+    if svgs:
+        L.append(f"SVG code of \"{svgs[0]['name']}\", ready to paste into a page or design. Keep the shapes exactly as they are; only the fill colour may be switched between the brand colours for light and dark backgrounds:")
+        L.append(open(os.path.join(ROOT, "brand", svgs[0]["file"]), encoding="utf-8").read().strip())
     for r in b.get("rules", []):
         L.append(f"Rule: {r}")
     L += [f"Brand questions: {b.get('contact') or 'Marketing'}.", ""]
