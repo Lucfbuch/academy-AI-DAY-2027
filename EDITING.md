@@ -71,3 +71,7 @@ Colours need a six-digit hex code. `file` names must match the files in the `bra
 ## Shared goals
 
 A task everyone works toward (for example "Sign a case owner") gets `"shared": true` and an empty `responsible` list. It then shows "Everyone" as owner and is not counted as missing an owner.
+
+## Partners, hosts and speakers
+
+Only name a company or person on the dashboard once they are confirmed. Leads that are potential, contacted or in negotiation stay off the page; write "Not confirmed yet" instead.

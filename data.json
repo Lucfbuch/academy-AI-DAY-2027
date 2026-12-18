@@ -10,6 +10,10 @@
  "news": [
   {
    "date": "2026-12-18",
+   "text": "The dashboard now only names partners, hosts and speakers that are confirmed. Leads that are still being worked on are not listed."
+  },
+  {
+   "date": "2026-12-18",
    "text": "New task heading: Learning programme, for the content of the workshops (format, outlines, materials, pitch format)."
   },
   {
@@ -23,10 +27,6 @@
   {
    "date": "2026-12-18",
    "text": "Tasks are now updated by the lead organizers (Enzo, Nicklas, Lucas). Tell one of them to take a task or report progress. Each task shows its status."
-  },
-  {
-   "date": "2026-12-16",
-   "text": "Workshop 2: Microsoft with Lovable as build tool, Ellen is responsible. Workshop 3: Heyra.ai contacted. Workshop 4: VCs contacted for the investor slot. Case owner still open."
   },
   {
    "date": "2026-12-16",
@@ -81,14 +81,6 @@
     {
      "name": "Case presentation by the case company",
      "status": "open"
-    },
-    {
-     "name": "Earlier candidate: Alex Ribin",
-     "status": "potential"
-    },
-    {
-     "name": "Suggested: Erik David Johnson, Context&",
-     "status": "potential"
     }
    ],
    "time": "17:00-20:30 (draft)",
@@ -123,8 +115,7 @@
      "deadline": "2 weeks before (9 Feb)",
      "summary": "Each workshop has two speaker slots. Get both confirmed in writing and briefed.",
      "steps": [
-      "Confirm Alex Ribin in writing: date, slot, topic, length",
-      "Find the \"What is AI\" speaker (a woman speaker wanted) and confirm her",
+      "Find and confirm the speaker for each talk in writing: date, slot, topic, length",
       "Send both a short brief: audience, the case, run-of-show, what students should leave with",
       "Collect name, title and photo for Marketing"
      ],
@@ -273,8 +264,8 @@
    "title": "Problem-solving with AI",
    "about": "The teams go from a case to an idea, and think about ethics, governance and security before they start building. The build tool is introduced and everyone gets it set up.",
    "host": {
-    "name": "Microsoft",
-    "status": "potential"
+    "name": "Not confirmed yet",
+    "status": "open"
    },
    "speakers": [
     {
@@ -284,18 +275,10 @@
     {
      "name": "Talk 2: ethics, governance and security",
      "status": "open"
-    },
-    {
-     "name": "Build tool: Lovable",
-     "status": "potential"
-    },
-    {
-     "name": "Earlier candidates: Halvor Barndon (IBM), Dr Poornima",
-     "status": "potential"
     }
    ],
    "time": "17:00-20:30 (draft)",
-   "place": "Microsoft (not confirmed)",
+   "place": "To be set",
    "tasks": [
     {
      "id": "w2-venue",
@@ -305,7 +288,7 @@
      "deadline": "3 weeks before (4 Feb)",
      "summary": "Agree the exact time and place with the host, and make sure the room fits everyone.",
      "steps": [
-      "Confirm Microsoft as host",
+      "Confirm the host",
       "Agree start and end time",
       "Get the exact address, floor and entrance",
       "Check the room fits 60 students plus mentors and organizers",
@@ -326,7 +309,7 @@
      "deadline": "2 weeks before (11 Feb)",
      "summary": "Two speaker slots. Pick the two, confirm in writing, brief them.",
      "steps": [
-      "Decide which two of the potential speakers take the slots",
+      "Find the speaker for each talk",
       "Confirm in writing: date, slot, topic, length",
       "Send the brief: audience, case, run-of-show",
       "Collect name, title and photo for Marketing"
@@ -344,9 +327,9 @@
      "responsible": [],
      "status": "open",
      "deadline": "1 week before (18 Feb)",
-     "summary": "Every participant should get free credits and a working account in the build tool (Lovable is coming in on this workshop), or the hands-on part stalls.",
+     "summary": "Every participant should get free credits and a working account in the build tool, or the hands-on part stalls.",
      "steps": [
-      "Agree free credits for every participant with Lovable",
+      "Agree free credits for every participant with the build tool company",
       "Send students sign-up steps before the workshop",
       "Have a backup plan if Wi-Fi or accounts fail"
      ],
@@ -460,8 +443,8 @@
    "title": "Building with AI",
    "about": "The technical evening. The teams learn how data, workflows and agents work in practice, so they can build their prototype at home before Workshop 4.",
    "host": {
-    "name": "Heyra.ai (contacted, no answer recorded yet)",
-    "status": "potential"
+    "name": "Not confirmed yet",
+    "status": "open"
    },
    "speakers": [
     {
@@ -475,10 +458,6 @@
     {
      "name": "Talk 3: building agents in practice (live demo)",
      "status": "open"
-    },
-    {
-     "name": "Earlier candidate: Hussein, Microsoft",
-     "status": "potential"
     }
    ],
    "time": "17:00-20:30 (draft)",
@@ -492,7 +471,7 @@
      "deadline": "3 weeks before (11 Feb)",
      "summary": "Agree the exact time and place with the host, and make sure the room fits everyone.",
      "steps": [
-      "Confirm the host (Heyra.ai has been contacted)",
+      "Confirm the host",
       "Agree start and end time",
       "Get the exact address, floor and entrance",
       "Check room size and AV"
@@ -653,12 +632,8 @@
      "status": "confirmed"
     },
     {
-     "name": "Investor: what investors look for, pitching tips and practice (a few VCs have been contacted)",
+     "name": "Investor: what investors look for, pitching tips and practice",
      "status": "open"
-    },
-    {
-     "name": "Earlier candidates for the second slot: Niels (Microsoft), Pernille (Fellowmind), Unconventional Ventures",
-     "status": "potential"
     }
    ],
    "time": "17:00-20:45 (draft)",
@@ -774,7 +749,7 @@
      "deadline": "2 weeks before (25 Feb)",
      "summary": "An external investor gives two short talks of about 15 minutes, each followed by pitch practice.",
      "steps": [
-      "Follow up with the VCs that have been contacted",
+      "Find and approach investors",
       "Send the Workshop 4 outline",
       "Confirm and brief"
      ],
@@ -841,14 +816,6 @@
     "status": "confirmed"
    },
    "speakers": [
-    {
-     "name": "Villads, Wilmo AI",
-     "status": "potential"
-    },
-    {
-     "name": "Kasper, Danske Bank",
-     "status": "potential"
-    },
     {
      "name": "PwC: jury seat and booth 1",
      "status": "confirmed"
@@ -926,9 +893,9 @@
      "responsible": [],
      "status": "open",
      "deadline": "3 weeks before (25 Feb)",
-     "summary": "Villads (Wilmo AI) and Kasper (Danske Bank) are potential.",
+     "summary": "No AI Day speakers are confirmed yet.",
      "steps": [
-      "Confirm both in writing: slot, topic, length",
+      "Find the speakers and confirm each in writing: slot, topic, length",
       "Send them the run-of-show",
       "Collect name, title and photo for Marketing"
      ],
@@ -1124,7 +1091,7 @@
      "deadline": "Early February (5 Feb)",
      "summary": "Goodie bags on the chairs, filled with items from partners.",
      "steps": [
-      "Ask partners (for example Vitamin Well and Monster) if they want items in the bags",
+      "Ask partners if they want items in the bags",
       "Agree quantities and delivery to Station",
       "Coordinate with Operations, who order the bags"
      ],
@@ -1189,9 +1156,7 @@
     "deadline": "End of January (31 Jan)",
     "summary": "The case owner hosts Workshop 1, presents the case and sends mentors to every workshop. The internal target date of 14 Dec has passed.",
     "steps": [
-     "Follow up on the offer sent to Boozt",
-     "Follow up with Google",
-     "Keep other leads warm (Salesforce has said no)",
+     "Follow up on open leads",
      "Agree the case topic and the mentors",
      "Get it signed"
     ],
@@ -1201,7 +1166,7 @@
     "blocked_by": "",
     "helpers": [],
     "dept": "Partnerships",
-    "notes": "Status 16 Dec: still searching. Boozt has received an offer; Google is checking internally.",
+    "notes": "Status 16 Dec: still searching.",
     "shared": true
    },
    {
@@ -1213,8 +1178,8 @@
     "summary": "Only Workshop 4 (PwC) has a confirmed host.",
     "steps": [
      "Workshop 1: the case owner",
-     "Workshop 2: Microsoft, with Lovable as build tool (Ellen coordinates)",
-     "Workshop 3: Heyra.ai has been contacted",
+     "Workshop 2: not confirmed (Ellen coordinates)",
+     "Workshop 3: not confirmed",
      "Update this page when each one is confirmed"
     ],
     "due": "2027-01-31",
