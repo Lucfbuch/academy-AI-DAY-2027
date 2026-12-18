@@ -10,7 +10,7 @@
   "news": [
     {
       "date": "2026-12-18",
-      "text": "Brand page is live with the rebrand round 1: colours, typeface, the temporary CBS AI wordmark and usage rules."
+      "text": "Brand page is live: the official CBS AI logo pack (dark blue and white), colours, typeface and usage rules."
     },
     {
       "date": "2026-12-18",
@@ -1119,8 +1119,13 @@
   ],
   "brand": {
     "contact": "Sieun Lee (Head of Marketing)",
-    "intro": "CBS AI rebrand, round 1 (December 2026). The logo is temporary and the logomark is on hold, so this can still change.",
+    "intro": "CBS AI brand, December 2026: the current CBS AI logo on dark blue, with the colours and typeface from the rebrand, round 1. The rebrand can still change.",
     "colours": [
+      {
+        "name": "Logo dark blue",
+        "hex": "#16224A",
+        "use": "The logo and its background. White is the logo's other colour"
+      },
       {
         "name": "Navy",
         "hex": "#03203D",
@@ -1145,43 +1150,73 @@
     "fonts": [
       {
         "name": "Halidary Regular",
-        "use": "Headlines, titles and the CBS AI wordmark",
+        "use": "Headlines and titles",
         "link": "https://www.myfonts.com/collections/halidary-font-rantau-type"
       }
     ],
     "logos": [
       {
-        "name": "Wordmark, navy (SVG)",
-        "file": "cbs-ai-wordmark-navy.svg",
-        "on": "light",
-        "use": "On cream or other light backgrounds"
-      },
-      {
-        "name": "Wordmark, cream (SVG)",
-        "file": "cbs-ai-wordmark-cream.svg",
+        "name": "Logo, white, no background",
+        "file": "CBS_AI_logo_white_transparent.png",
         "on": "dark",
-        "use": "On navy, plum or the dark gradients"
+        "use": "For dark backgrounds"
       },
       {
-        "name": "Wordmark, navy (PNG)",
-        "file": "cbs-ai-wordmark-navy.png",
+        "name": "Logo, dark blue, no background",
+        "file": "CBS_AI_logo_dark_blue_transparent.png",
         "on": "light",
-        "use": "Transparent PNG for light backgrounds"
+        "use": "For light backgrounds"
       },
       {
-        "name": "Wordmark, cream (PNG)",
-        "file": "cbs-ai-wordmark-cream.png",
+        "name": "Logo on dark blue, wide 2400×1350",
+        "file": "CBS_AI_logo_on_dark_blue_wide_2400x1350.png",
         "on": "dark",
-        "use": "Transparent PNG for dark backgrounds"
+        "use": "Slides, headers, video"
+      },
+      {
+        "name": "Logo on dark blue, square 2000",
+        "file": "CBS_AI_logo_on_dark_blue_square_2000.png",
+        "on": "dark",
+        "use": "Posts"
+      },
+      {
+        "name": "Logo on dark blue, square 1080",
+        "file": "CBS_AI_logo_on_dark_blue_square_1080.png",
+        "on": "dark",
+        "use": "Posts"
+      },
+      {
+        "name": "Logo, dark blue on white, square 2000",
+        "file": "CBS_AI_logo_dark_blue_on_white_square_2000.png",
+        "on": "light",
+        "use": "Light version"
+      },
+      {
+        "name": "Profile picture 800",
+        "file": "CBS_AI_profile_picture_800.png",
+        "on": "dark",
+        "use": "LinkedIn, Instagram, Slack"
+      },
+      {
+        "name": "Profile picture 400",
+        "file": "CBS_AI_profile_picture_400.png",
+        "on": "dark",
+        "use": "LinkedIn, Instagram, Slack"
+      },
+      {
+        "name": "LinkedIn banner 1584×396",
+        "file": "CBS_AI_LinkedIn_banner_1584x396.png",
+        "on": "dark",
+        "use": "LinkedIn cover"
       }
     ],
     "rules": [
-      "The logo for now is the wordmark \"CBS AI\" set in Halidary Regular. It is temporary. Do not add a symbol or logomark: that part is on hold.",
+      "Use the CBS AI logo only from the files on this page. Never redraw it, recreate it from text, recolour, stretch or crop it. The logo exists as PNG only.",
+      "Use the white logo on dark backgrounds and the dark blue logo on light backgrounds. The logo's dark blue is #16224A.",
       "Navy and plum are used as equals. Cream is the light background. Orange is a small accent only.",
       "Backgrounds can be flat colour or one of three grainy gradients: G03 (navy to lighter blue), G06 Dusk (deep navy) and G08 (orange to plum, a soft peach).",
       "The title \"CBS AI Academy\" appears only where orange is used, on the G08 background or with an orange label.",
       "Small labels (date, venue, event type) are set in a monospaced font, in capitals, with a centre dot between items, for example \"DATE · VENUE\".",
-      "A short plum line can sit above or beside the wordmark on cream.",
       "Sizes: Instagram post 1080×1080, Instagram story 1080×1920, Facebook cover 820×312 (logo to the right, clear of the profile picture), LinkedIn banner 1584×396, LinkedIn link post 1200×627, Slack icon 512×512."
     ]
   }
