@@ -1174,8 +1174,8 @@
   }
  ],
  "general": {
-  "label": "Before kick-off",
-  "about": "Tasks that the whole programme depends on.",
+  "label": "Whole programme",
+  "about": "Tasks that cut across all four workshops and AI Day.",
   "tasks": [
    {
     "id": "g-caseowner",
