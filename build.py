@@ -239,6 +239,7 @@ def build_index():
     for t in [t for t in tasks if is_overdue(t)] + [t for t in tasks if is_blocked(t)] + [t for t in no_owner if t.get("blocker")]:
         if t["id"] not in seen:
             seen.add(t["id"]); attn.append(t)
+    facts_html = ('<section class="box"><h2>Key facts</h2><ul class="rows">' + "".join(f"<li>{E(f)}</li>" for f in D["facts"]) + "</ul></section>") if D.get("facts") else ""
     attn_html = task_rows(attn, "", ev_of) if attn else '<p class="empty">Nothing is overdue or blocked.</p>'
 
     nxt = next((e for e in D["events"] if date(*map(int, e["date"].split("-"))) >= TODAY), D["events"][-1])
@@ -264,6 +265,7 @@ def build_index():
 <section class="box"><h2>Needs an owner in {E(ev_name(nxt))}</h2>{open_html}{more}</section>
 <section class="box"><h2>Needs attention</h2>{attn_html}</section>
 </div>
+{facts_html}
 <section class="box"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <script type="application/json" id="data">{blob}</script>
 <script>
@@ -316,10 +318,14 @@ def build_event(ev):
     a, b = owned(ev["tasks"])
     if ev.get("kind"):
         spk = "<br>".join(E(s["name"]) + hs(s["status"]) for s in ev["speakers"])
+        lead = f'<dt>Lead</dt><dd>{E(ev["lead"])}</dd>' if ev.get("lead") else ""
+        prog = ""
+        if ev.get("programme"):
+            prog = '<section class="box"><h2>Programme <span>draft</span></h2><dl class="facts">' + "".join(f"<dt>{E(x[0])}</dt><dd>{E(x[1])}</dd>" for x in ev["programme"]) + "</dl></section>"
         place = "" if ev["kind"] == "aiday" else f'<dt>Place</dt><dd>{E(ev["place"])}</dd>'
         facts = f"""<section class="box"><h2>Details</h2><dl class="facts"><dt>Time</dt><dd>{E(ev["time"])}</dd>{place}
 <dt>{"Venue" if ev["kind"]=="aiday" else "Host"}</dt><dd>{E(ev["host"]["name"])}{hs(ev["host"]["status"])}</dd>
-<dt>{"On stage" if ev["kind"]=="aiday" else "Speakers"}</dt><dd>{spk}</dd></dl></section>"""
+<dt>{"On stage" if ev["kind"]=="aiday" else "Speakers"}</dt><dd>{spk}</dd>{lead}</dl></section>{prog}"""
         eyebrow = fdate(ev["date"], year=True) + (f' · {ev["label"]}' if ev["kind"] == "workshop" else "")
         title = ev["title"]
     else:
@@ -507,10 +513,18 @@ def build_txt():
             out.append(f"    Page: {D['site_url']}tasks/{t['id']}.html")
         return out
 
+    if D.get("facts"):
+        L.append("== KEY FACTS ==")
+        L += ["- " + f for f in D["facts"]]
+        L.append("")
     for ev in D["events"]:
         L.append(f"== {ev['label'].upper()}: {ev['title']} · {fdate(ev['date'], year=True)} ==")
         L.append(ev["about"])
         L.append(f"Time: {ev['time']} | Place: {ev['place']}")
+        if ev.get("lead"):
+            L.append(f"Lead: {ev['lead']}")
+        for x in ev.get("programme", []):
+            L.append(f"Programme (draft): {x[0]} {x[1]}")
         L.append(f"Host/venue: {ev['host']['name']} ({STATUS[ev['host']['status']]})")
         for s in ev["speakers"]:
             L.append(f"Speaker/partner: {s['name']} ({STATUS[s['status']]})")
