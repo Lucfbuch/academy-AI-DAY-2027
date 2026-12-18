@@ -1181,7 +1181,7 @@
     "id": "g-caseowner",
     "title": "Sign a case owner",
     "responsible": [],
-    "status": "open",
+    "status": "in_progress",
     "deadline": "End of January (31 Jan)",
     "summary": "The case owner hosts Workshop 1, presents the case and sends mentors to every workshop. The internal target date of 14 Dec has passed.",
     "steps": [
@@ -1197,7 +1197,8 @@
     "blocked_by": "",
     "helpers": [],
     "dept": "Partnerships",
-    "notes": "Status 16 Dec: still searching. Boozt has received an offer; Google is checking internally."
+    "notes": "Status 16 Dec: still searching. Boozt has received an offer; Google is checking internally.",
+    "shared": true
    },
    {
     "id": "g-hosts",

@@ -97,7 +97,9 @@ def signup_href(t, prefix=""):
 
 # ---------- status ----------
 def owner(t):
-    return t["responsible"][0] if t["responsible"] else ""
+    if t["responsible"]:
+        return t["responsible"][0]
+    return "Everyone" if t.get("shared") else ""
 
 
 def is_done(t):
@@ -467,7 +469,7 @@ My name is [your name] and my role is [your role]. When I say "my tasks" or "wha
 <section class="box" id="signup"><h2>Who updates the dashboard</h2>
 <p>The lead organizers keep it up to date: {E(editors())}. They set who owns each task and how far it is.</p>
 <p>Want a task, started one, or finished one? Tell one of them in Slack and they update it here.</p>
-<p>Every task has one owner, the person who makes sure it gets done. Others can be listed as helpers.</p>
+<p>Every task has one owner, the person who makes sure it gets done. Others can be listed as helpers. A few tasks are shared goals that the whole team works toward; they show "Everyone" as owner.</p>
 <p>Status goes from "Needs an owner" to "Not started", "In progress" and "Done". "Blocker" means other tasks can't move until it's done. "Blocked" means the task is waiting on something else. Time estimates are rough.</p>
 <p>Pick your name under "You are" and the overview shows your own tasks. It's remembered on the device you picked it on.</p></section>
 <section class="box" id="new"><h2>What's new</h2><ul class="rows">{news}</ul></section>
@@ -498,6 +500,7 @@ def build_txt():
          f"Dashboard: {D['site_url']}",
          "Words used: Confirmed = agreed. Potential = almost confirmed, not signed. Open = nobody yet.",
          "Every task has one owner. Others can be helpers. A task with no owner is open: tell a lead organizer to take it.",
+         "A task with Owner: Everyone is a shared goal that the whole team works toward; it has no single owner on purpose.",
          "Task status: Needs an owner, Not started, In progress, Done. Blocked and Overdue override these.",
          "Blocker = other tasks depend on it. Blocked = waiting on something else. Time estimates are rough.",
          f"Summary: {len(tasks)} tasks, {sum(1 for t in tasks if not owner(t) and not is_done(t))} without an owner, "

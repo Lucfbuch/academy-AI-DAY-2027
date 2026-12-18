@@ -67,3 +67,7 @@ Colours need a six-digit hex code. `file` names must match the files in the `bra
 - Keep every quote mark and comma. A missing one stops the update; the dashboard then keeps showing the last working version, so nothing breaks for the team.
 - A red cross on the Actions tab means the last change did not go through. Open `data.json`, fix the typo and commit again. Occasionally the publish step fails for no reason: press "Re-run jobs".
 - The page is public. Don't add phone numbers, private emails, budgets or deal terms.
+
+## Shared goals
+
+A task everyone works toward (for example "Sign a case owner") gets `"shared": true` and an empty `responsible` list. It then shows "Everyone" as owner and is not counted as missing an owner.
