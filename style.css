@@ -98,6 +98,7 @@ footer{color:var(--mute);font-size:13px;padding:30px 0 36px}
 .lg{overflow:hidden;padding:14px}.lg img{display:block;width:100%;height:100px;max-height:none;object-fit:contain}
 
 .brand{padding:0 10px 22px}.brand a{display:block}.brand img{display:block;width:124px;height:auto;margin:0 0 10px -4px}
-.brand span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#F7502D;margin-right:7px;vertical-align:1px}
+.brand span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#3DDC84;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:live 2.4s ease-out infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(61,220,132,.55)}70%,100%{box-shadow:0 0 0 7px rgba(61,220,132,0)}}
 @media(max-width:860px){.brand img{width:76px;margin:0}}
 
