@@ -177,7 +177,7 @@ def page(title, body, prefix="", active=""):
 </head>
 <body>
 <aside>
-<div class="brand"><a href="{prefix}index.html"><b>CBS AI</b></a><span>Academy 2027 · Internal</span></div>
+<div class="brand"><a href="{prefix}index.html"><img src="{prefix}logo-white.png" alt="CBS AI" width="124" height="77"></a><span>Academy 2027 · Internal</span></div>
 <nav>{nav}</nav>
 <div class="me"><label for="me">You are</label><select id="me"><option value="">Pick your name</option></select><small>Updated {fdate(D["updated"], year=True)}</small></div>
 </aside>
@@ -563,6 +563,7 @@ def main():
     os.makedirs(os.path.join(OUT, "tasks"))
     os.makedirs(os.path.join(OUT, "events"))
     shutil.copy(os.path.join(ROOT, "style.css"), OUT)
+    shutil.copy(os.path.join(ROOT, "logo-white.png"), OUT)
     w = lambda path, s: open(os.path.join(OUT, path), "w", encoding="utf-8").write(s)
     w("index.html", build_index())
     w("info.html", build_info())
