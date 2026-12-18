@@ -454,7 +454,12 @@ Always tell me the "Last updated" date. If it doesn't answer my question, say so
 
 For anything visual (posts, slides, posters, documents, pages), follow the BRAND section of that file: use only its colours, fonts and logo files. Never invent brand colours or fonts and never redraw the logo. If the BRAND section says it is not published yet, say so and keep the styling neutral.
 
-My name is [your name] and my role is [your role]."""
+My name is [your name] and my role is [your role]. When I say "my tasks" or "what should I do", find every task in that file where I am the Owner or a Helper, and start with those. If I own no tasks, say so and show me the open tasks in my department."""
+    roles = {}
+    for g in D["team"]:
+        for p in g["people"]:
+            roles.setdefault(p[0], []).append((p[1] or "member") + " (" + g["group"] + ")")
+    roles_json = json.dumps({k: "; ".join(v) for k, v in roles.items()}, ensure_ascii=False).replace("</", "<\\/")
     news = "".join(f'<li><div><span>{fdate(n["date"], weekday=False, year=True)}</span><b class="n">{E(n["text"])}</b></div></li>' for n in D["news"])
     ppl = "".join(f'<h3>{E(g["group"])}</h3><ul class="people">' + "".join(f'<li>{E(p[0])}<span>{E(p[1]) or "Role to be added"}</span></li>' for p in g["people"]) + "</ul>" for g in D["team"])
     n_people = len({p[0] for g in D["team"] for p in g["people"]})
@@ -468,10 +473,16 @@ My name is [your name] and my role is [your role]."""
 <section class="box" id="new"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <section class="box" id="claude"><h2>Use with Claude</h2>
 <p>Create a Claude project called "CBS AI Academy 2027", paste this into its instructions, and make sure web search is on.</p>
+<p id="who" class="note"></p>
 <pre id="instr">{E(instr)}</pre>
 <button type="button" id="copy">Copy instructions</button> <span id="copied" aria-live="polite"></span></section>
 <script>
 {{
+const R={roles_json},pre=document.getElementById('instr'),base=pre.textContent,who=document.getElementById('who');
+function upd(){{let me='';try{{me=localStorage.getItem('academy-me')||'';}}catch(e){{}}
+if(me&&R[me]){{pre.textContent=base.replace('My name is [your name] and my role is [your role].','My name is '+me+' and my role is: '+R[me]+'.');who.textContent='These instructions are written for '+me+'. Not you? Change the name under "You are".';}}
+else{{pre.textContent=base;who.textContent='Pick your name under "You are" first. Your name and role are then filled in below, so your Claude knows who you are.';}}}}
+upd();document.addEventListener('me',upd);
 const b=document.getElementById('copy'),o=document.getElementById('copied');
 b.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(document.getElementById('instr').textContent);o.textContent='Copied'}}catch(e){{o.textContent='Select the text and copy it'}}}});
 }}
