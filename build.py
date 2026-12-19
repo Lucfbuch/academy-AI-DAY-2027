@@ -175,6 +175,8 @@ def nav_items(prefix):
     for ev in D["events"]:
         a, b = owned(ev["tasks"])
         items.append((ev["id"], ev["label"] if ev["kind"] == "workshop" else ev["title"], f'{prefix}events/{ev["id"]}.html', f"{a}/{b}"))
+    if D.get("documents"):
+        items.append(("docs", "Documents", f"{prefix}documents.html", ""))
     items.append(("brand", "Brand", f"{prefix}brand.html", ""))
     items.append(("team", "Team", f"{prefix}team.html", ""))
     items.append(("info", "How it works", f"{prefix}info.html", ""))
@@ -335,6 +337,35 @@ def dept_groups(tasks, prefix):
             a, b = owned(ts)
             out.append(f'<h3>{E(dname)} <span>{a} of {b} have an owner</span></h3>{task_rows(ts, prefix)}')
     return "".join(out)
+
+
+# ---------- documents ----------
+def doc_ready(d):
+    return os.path.isfile(os.path.join(ROOT, "docs", d["file"]))
+
+
+def build_docs():
+    rows = []
+    for d in D.get("documents", []):
+        btn = f'<a class="btn" href="docs/{E(d["file"])}">Download PDF</a>' if doc_ready(d) else '<span class="who none">Not uploaded yet</span>'
+        rows.append(f'<li><div><b class="n">{E(d["name"])}</b><span>{E(d["about"])}</span><span>Newest edition: {fdate(d["edition"], year=True)} · Owner: {E(d["owner"])}</span><span>{E(d.get("rule", ""))}</span></div>{btn}</li>')
+    body = f"""<h1>Documents</h1>
+<p class="lead">The newest edition of the documents we share. The link stays the same; the file behind it is replaced when a new edition is out.</p>
+<section class="box"><ul class="rows areas">{"".join(rows)}</ul></section>"""
+    return page("Documents · Academy 2027", body, "", "docs")
+
+
+def docs_txt():
+    L = []
+    if D.get("documents"):
+        L.append("== DOCUMENTS ==")
+        L.append("When someone asks for one of these, give the edition date and the direct download link below. Never describe its contents or prices from memory, and never use an older copy.")
+        for d in D["documents"]:
+            link = f"{D['site_url']}docs/{d['file']}" if doc_ready(d) else "not uploaded yet, ask the owner"
+            L.append(f"- {d['name']}: newest edition {fdate(d['edition'], year=True)} | download: {link} | owner: {d['owner']}")
+            L.append(f"  {d['about']} {d.get('rule', '')}")
+        L.append("")
+    return L
 
 
 # ---------- event page ----------
@@ -579,6 +610,7 @@ def build_txt():
     L.append(D["general"]["about"])
     L += tasks_txt(D["general"]["tasks"])
     L.append("")
+    L += docs_txt()
     L += brand_txt()
     L.append("== TEAM ==")
     for g in D["team"]:
@@ -602,6 +634,10 @@ def main():
     w("info.html", build_info())
     w("team.html", build_team())
     w("brand.html", build_brand())
+    if D.get("documents"):
+        w("documents.html", build_docs())
+        if os.path.isdir(os.path.join(ROOT, "docs")):
+            shutil.copytree(os.path.join(ROOT, "docs"), os.path.join(OUT, "docs"))
     if os.path.isdir(os.path.join(ROOT, "brand")):
         shutil.copytree(os.path.join(ROOT, "brand"), os.path.join(OUT, "brand"), ignore=shutil.ignore_patterns("README.txt"))
     g = D["general"]

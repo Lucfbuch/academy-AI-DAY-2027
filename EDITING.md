@@ -79,3 +79,8 @@ Only name a company or person on the dashboard once they are confirmed. Leads th
 ## Things that disappear by themselves
 
 The day after its date has passed, a workshop leaves the menu and the overview (it moves to "Already held" on How it works). A key fact with `{"text": "...", "until": "2026-12-28"}` and a task with `"expires": true` and a `due` date disappear the same way. Ordinary tasks never disappear: they turn Overdue instead.
+
+## Documents (the brochure)
+
+Files people can download live in the `docs/` folder and are listed under `documents` in `data.json`.
+To release a new edition of the partnership brochure: replace `docs/CBS_AI_Academy_AI_Day_2027.pdf` with the new PDF (same file name, so the link stays the same) and change `edition` to the new date. Everyone's Claude project then gives out the new edition.

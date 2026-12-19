@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "site_url": "https://lucfbuch.github.io/academy-AI-DAY-2027/",
  "owner": "Lucas Buch",
  "signup": {
@@ -8,6 +8,10 @@
   "csv_url": ""
  },
  "news": [
+  {
+   "date": "2026-12-19",
+   "text": "New: Documents. The partnership brochure (18 Dec edition) is listed there; the download is added once the site has moved to its private address."
+  },
   {
    "date": "2026-12-18",
    "text": "The dashboard now only names partners, hosts and speakers that are confirmed. Leads that are still being worked on are not listed."
@@ -1612,5 +1616,16 @@
   "Draft format: two talks of about 30 minutes plus 10 minutes of questions, 15 minutes of team time, dinner and a work block. Not yet confirmed as final.",
   "Monster is drinks partner for the Academy and AI Day.",
   "Materials (blue carpet, CBS AI letters, banner, roll-ups) are kept in our storage at Station. Enzo, Ellen and Elias have keys."
+ ],
+ "documents": [
+  {
+   "id": "brochure",
+   "name": "Partnership brochure",
+   "file": "CBS_AI_Academy_AI_Day_2027.pdf",
+   "edition": "2026-12-18",
+   "about": "The brochure we send to possible partners: who we are, the four workshops and AI Day, the four partner packages and who to contact. Prices are not printed; they are agreed with each partner.",
+   "owner": "Lucas Buch",
+   "rule": "Download it and send the PDF as an attachment. Never send a partner the link to this site."
+  }
  ]
 }
