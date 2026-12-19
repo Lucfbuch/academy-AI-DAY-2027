@@ -84,3 +84,7 @@ The day after its date has passed, a workshop leaves the menu and the overview (
 
 Files people can download live in the `docs/` folder and are listed under `documents` in `data.json`.
 To release a new edition of the partnership brochure: replace `docs/CBS_AI_Academy_AI_Day_2027.pdf` with the new PDF (same file name, so the link stays the same) and change `edition` to the new date. Everyone's Claude project then gives out the new edition.
+
+## Partners and day details (Academy Builder board)
+
+Partners are tracked on the Academy Builder board, not in this repository. `board.json` is a copy of what the board says: only partners in the Secured stage, plus the time, place, lead and notes set for each day. It is written by the sync from the board; do not edit it by hand, because the next sync overwrites it. Partners at earlier stages are never copied to the site.

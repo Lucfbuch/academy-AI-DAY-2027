@@ -16,6 +16,25 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "site")
 D = json.load(open(os.path.join(ROOT, "data.json"), encoding="utf-8"))
 E = html.escape
+# Snapshot of the Academy Builder board: secured partners and day details. Written by the sync, never by hand.
+BOARD = json.load(open(os.path.join(ROOT, "board.json"), encoding="utf-8")) if os.path.isfile(os.path.join(ROOT, "board.json")) else {"partners": [], "days": {}}
+
+
+def board_partners(ev_id=None):
+    ps = BOARD.get("partners", [])
+    return [p for p in ps if ev_id is None or ev_id in p.get("events", [])]
+
+
+def board_box(ev_id, prefix=""):
+    ps = board_partners(ev_id)
+    link = f'<a class="more" href="{E(BOARD["board_url"])}" target="_blank" rel="noopener">Open the Academy Builder board &rarr;</a>' if BOARD.get("board_url") else ""
+    if ps:
+        rows = "".join(f'<li><div><b class="n">{E(p["name"])}</b><span>{E(p.get("role") or "Partner")}</span></div><span class="who">{E(p["owner"]) if p.get("owner") else "Nobody in touch yet"}<small>in touch</small></span></li>' for p in ps)
+        inner = f'<ul class="rows">{rows}</ul>'
+    else:
+        inner = '<p class="empty">No secured partner on this day yet.</p>'
+    return f'<section class="box"><h2>Secured partners <span>from the board · {fdate(BOARD["synced"])}</span></h2>{inner}{link}</section>'
+
 try:
     from zoneinfo import ZoneInfo
     TODAY = datetime.now(ZoneInfo("Europe/Copenhagen")).date()
@@ -175,6 +194,8 @@ def nav_items(prefix):
     for ev in D["events"]:
         a, b = owned(ev["tasks"])
         items.append((ev["id"], ev["label"] if ev["kind"] == "workshop" else ev["title"], f'{prefix}events/{ev["id"]}.html', f"{a}/{b}"))
+    if BOARD.get("board_url"):
+        items.append(("board", "Academy Builder", BOARD["board_url"], "↗"))
     if D.get("documents"):
         items.append(("docs", "Documents", f"{prefix}documents.html", ""))
     items.append(("brand", "Brand", f"{prefix}brand.html", ""))
@@ -188,7 +209,7 @@ def all_names():
 
 
 def page(title, body, prefix="", active=""):
-    nav = "".join(f'<a href="{h}"{" class=on" if k == active else ""}><span>{E(l)}</span><i>{c}</i></a>' for k, l, h, c in nav_items(prefix))
+    nav = "".join(f'<a href="{h}"{" class=on" if k == active else ""}{" target=_blank rel=noopener" if h.startswith("http") else ""}><span>{E(l)}</span><i>{c}</i></a>' for k, l, h, c in nav_items(prefix))
     names = json.dumps(all_names(), ensure_ascii=False).replace("</", "<\\/")
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -266,6 +287,11 @@ def build_index():
     for t in [t for t in tasks if is_overdue(t)] + [t for t in tasks if is_blocked(t)] + [t for t in no_owner if t.get("blocker")]:
         if t["id"] not in seen:
             seen.add(t["id"]); attn.append(t)
+    ev_short = {e["id"]: (e["label"] if e["kind"] == "workshop" else e["title"]) for e in D["events"] + D["past"]}
+    bp = board_partners()
+    partners_html = ('<section class="box"><h2>Secured partners <span>from the Academy Builder board · ' + fdate(BOARD["synced"]) + '</span></h2><ul class="rows">' + "".join(
+        f'<li><div><b class="n">{E(p["name"])}</b><span>{E(" · ".join([p.get("role") or "Partner"] + [ev_short[x] for x in p.get("events", []) if x in ev_short]))}</span></div><span class="who">{E(p["owner"]) if p.get("owner") else "Nobody in touch yet"}<small>in touch</small></span></li>' for p in bp)
+        + f'</ul><a class="more" href="{E(BOARD.get("board_url", ""))}" target="_blank" rel="noopener">Open the board to add or move partners &rarr;</a></section>') if bp else ""
     facts_html = ('<section class="box"><h2>Key facts</h2><ul class="rows">' + "".join(f"<li>{E(f)}</li>" for f in D["facts"]) + "</ul></section>") if D.get("facts") else ""
     attn_html = task_rows(attn, "", ev_of) if attn else '<p class="empty">Nothing is overdue or blocked.</p>'
 
@@ -292,6 +318,7 @@ def build_index():
 <section class="box"><h2>Needs an owner in {E(ev_name(nxt))}</h2>{open_html}{more}</section>
 <section class="box"><h2>Needs attention</h2>{attn_html}</section>
 </div>
+{partners_html}
 {facts_html}
 <section class="box"><h2>What's new</h2><ul class="rows">{news}</ul></section>
 <script type="application/json" id="data">{blob}</script>
@@ -371,6 +398,13 @@ def docs_txt():
 # ---------- event page ----------
 def build_event(ev):
     p = "../"
+    day = BOARD.get("days", {}).get(ev.get("id"), {})
+    ev = dict(ev)
+    for k in ("title", "time", "place", "lead"):
+        if day.get(k):
+            ev[k] = day[k]
+    board_html = board_box(ev["id"], p) if ev.get("kind") else ""
+    note_html = f'<section class="box"><h2>Plan and notes <span>from the board</span></h2><p style="white-space:pre-wrap">{E(day["note"])}</p></section>' if day.get("note") else ""
     a, b = owned(ev["tasks"])
     if ev.get("kind"):
         spk = "<br>".join(E(s["name"]) + hs(s["status"]) for s in ev["speakers"])
@@ -390,6 +424,7 @@ def build_event(ev):
 <h1>{E(title)}</h1>
 <p class="lead">{E(ev["about"])}</p>
 {facts}
+{board_html}{note_html}
 <section class="box"><h2>Tasks <span>{a} of {b} have an owner</span></h2>{dept_groups(ev["tasks"], p)}</section>"""
     return page(f"{title} · Academy 2027", body, p, ev["id"])
 
@@ -584,6 +619,14 @@ def build_txt():
             out.append(f"    Page: {D['site_url']}tasks/{t['id']}.html")
         return out
 
+    if board_partners():
+        names = {e["id"]: e["label"] for e in D["events"] + D["past"]}
+        L.append(f"== SECURED PARTNERS (from the Academy Builder board, copied {fdate(BOARD['synced'], year=True)}) ==")
+        L.append("Only these partners are secured. Partners at earlier stages (cold, warm, email sent, in talks) are tracked on the board, which is not public; do not guess them.")
+        for p in board_partners():
+            on = ", ".join(names[x] for x in p.get("events", []) if x in names)
+            L.append(f"- {p['name']}: {p.get('role') or 'Partner'}" + (f" | on: {on}" if on else "") + f" | in touch: {p.get('owner') or 'nobody yet'}")
+        L.append("")
     if D.get("facts"):
         L.append("== KEY FACTS ==")
         L += ["- " + f for f in D["facts"]]

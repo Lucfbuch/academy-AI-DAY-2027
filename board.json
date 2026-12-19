@@ -1,0 +1,10 @@
+{
+ "synced": "2026-12-19",
+ "board_url": "https://claude.ai/artifact/5ggEbn1k8o8Vd1ZdZNGzBK",
+ "partners": [
+  {"name": "PwC", "role": "Workshop host", "owner": "Liv Ahnlund", "events": ["w4", "aiday"]},
+  {"name": "Monster Energy", "role": "Drinks and food", "owner": "Elias Riibe", "events": ["aiday"]},
+  {"name": "Lovable", "role": "Tool or credits", "owner": "", "events": []}
+ ],
+ "days": {}
+}
